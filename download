@@ -1,0 +1,7 @@
+# Your manuscript backups never belong in a public repo
+*.json
+!manifest.webmanifest
+*.docx
+node_modules/
+.DS_Store
+Thumbs.db
