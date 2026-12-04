@@ -1,6 +1,6 @@
 // Sandglass service worker.
 // Bump CACHE_VERSION whenever you change index.html, so installed copies update.
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v6';
 const APP_CACHE = 'sandglass-app-' + CACHE_VERSION;
 const FONT_CACHE = 'sandglass-fonts';
 

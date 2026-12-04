@@ -446,6 +446,90 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
 .scan-ex{font-family:var(--serif-body);font-size:15px;color:var(--text-secondary);line-height:1.5}
 .scan-ex mark{background:color-mix(in srgb,var(--flag) 25%,transparent);color:var(--text-primary);padding:0 1px;border-radius:2px}
 
+/* BATCH 3 */
+#body-backdrop .tts{background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:-3px 0 0 var(--accent)}
+.chapter-item.dragging{opacity:0.4}
+.chapter-item.drop-before{box-shadow:inset 0 2px 0 var(--accent)}
+.chapter-item.drop-after{box-shadow:inset 0 -2px 0 var(--accent)}
+.chapter-item[draggable="true"]{cursor:grab}
+#ch-sidebar.open.wide{width:380px}
+.ref-select{width:100%;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-primary);font-family:var(--sans);font-size:14px;padding:7px 9px;border-radius:2px;margin-bottom:12px}
+.ref-title{font-family:var(--serif-display);font-style:italic;font-size:19px;color:var(--accent);margin-bottom:10px}
+.ref-title span{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-top:2px}
+.ref-label{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin:12px 0 3px}
+.ref-area{width:100%;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-primary);font-family:var(--serif-body);font-size:15px;line-height:1.55;padding:7px 9px;border-radius:2px;resize:vertical;outline:none;overflow:hidden}
+.ref-area:focus{border-color:var(--accent-soft)}
+.bible-search{display:flex;align-items:center;gap:12px;margin:-6px 0 18px}
+.bible-search input{flex:1;max-width:420px;background:var(--bg-panel);border:1px solid var(--border);color:var(--text-primary);font-family:var(--sans);font-size:14px;padding:8px 11px;border-radius:2px;outline:none}
+.bible-search input:focus{border-color:var(--accent-soft)}
+.bible-search span{font-size:13px;color:var(--text-muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:2px;padding:14px 16px}
+.stat-val{font-family:var(--serif-display);font-size:30px;color:var(--accent);line-height:1.1}
+.stat-label{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);margin-top:5px}
+.stat-sub{font-size:13px;color:var(--text-muted);margin-top:3px}
+.prog{margin-bottom:14px;max-width:640px}
+.prog-top{display:flex;justify-content:space-between;font-size:14px;color:var(--text-secondary);margin-bottom:5px}
+.prog-bar{height:9px;background:var(--bg-active);border-radius:5px;overflow:hidden}
+.prog-bar div{height:100%;background:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;max-width:760px;padding:6px 0;border-bottom:1px solid var(--border)}
+.bars .bar{flex:1;background:var(--accent-soft);border-radius:2px 2px 0 0;min-height:1px}
+.bars .bar:last-child{background:var(--accent)}
+.stat-status{display:flex;gap:8px;flex-wrap:wrap}
+.diff-box{max-height:420px;overflow-y:auto;background:var(--bg-surface);border:1px solid var(--border);border-radius:2px;padding:12px 16px;font-family:var(--serif-body);font-size:15px;line-height:1.65;color:var(--text-primary)}
+.df-line{min-height:1.2em;margin-bottom:6px}
+.df-add{background:color-mix(in srgb,#3f8f4f 30%,transparent);text-decoration:underline;text-decoration-color:#3f8f4f}
+.df-del{background:color-mix(in srgb,var(--flag) 28%,transparent);text-decoration:line-through}
+.confirm-box{background:var(--bg-surface);border:1px solid var(--border-light);border-radius:2px;padding:12px 14px;margin-top:8px}
+.confirm-box p{margin-bottom:10px}
+@media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* BATCH 4 timeline */
+.tl-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.tl-segs{display:flex;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.tl-seg{background:var(--bg-panel);color:var(--text-secondary);border:0;border-right:1px solid var(--border);padding:7px 13px;font-family:var(--sans);font-size:14px;cursor:pointer}
+.tl-seg:last-child{border-right:0}
+.tl-seg.on{background:var(--accent);color:var(--bg-base)}
+.tl-nav{display:flex;align-items:center;gap:8px}
+.tl-nav select,.tl-year{background:var(--bg-panel);border:1px solid var(--border);color:var(--text-primary);font-family:var(--sans);font-size:14px;padding:6px 8px;border-radius:2px;margin:0;width:auto}
+.tl-year{width:84px}
+.tl-add{margin-left:auto}
+.tl-month{border:1px solid var(--border);border-radius:2px;background:var(--bg-panel)}
+.tl-dow{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border)}
+.tl-dow div{padding:6px 8px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted)}
+.tl-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:min-content;row-gap:3px;min-height:92px;padding-bottom:6px;border-bottom:1px solid var(--border);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/7 - 1px),var(--border) calc(100%/7 - 1px),var(--border) calc(100%/7))}
+.tl-week:last-child{border-bottom:0}
+.tl-day{padding:4px 8px;font-size:13px;color:var(--text-secondary)}
+.tl-day.other{color:var(--text-muted);opacity:0.6}
+.tl-bar{cursor:pointer;font-family:var(--sans);font-size:13px;line-height:1.3;padding:3px 8px;margin:0 3px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary);min-height:22px}
+.tl-bar.ch{background:color-mix(in srgb,var(--accent) 26%,var(--bg-panel));border-left:3px solid var(--accent)}
+.tl-bar.ev{background:color-mix(in srgb,var(--flag) 26%,var(--bg-panel));border-left:3px solid var(--flag)}
+.tl-bar:hover{filter:brightness(0.95);outline:1px solid var(--accent-soft)}
+.tl-gantt{border:1px solid var(--border);background:var(--bg-panel);border-radius:2px;padding:6px 10px}
+.tl-row{display:flex;align-items:center;gap:12px;min-height:30px}
+.tl-name{width:210px;flex:none;font-size:14px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-track{position:relative;flex:1;height:30px}
+.tl-track i{position:absolute;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-track .tl-bar{position:absolute;top:4px;height:22px;margin:0;padding:0;min-height:0}
+.tl-axiswrap{height:24px}
+.tl-axis span{position:absolute;top:4px;font-size:12px;color:var(--text-muted);padding-left:3px}
+.tl-list{border:1px solid var(--border);background:var(--bg-panel);border-radius:2px}
+.tl-lrow{display:flex;align-items:baseline;gap:12px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer;flex-wrap:wrap}
+.tl-lrow:last-child{border-bottom:0}
+.tl-lrow:hover{background:var(--bg-active)}
+.tl-lnum{width:26px;color:var(--text-muted);font-size:13px}
+.tl-lrow.ev .tl-lnum{color:var(--flag)}
+.tl-ltitle{font-family:var(--serif-display);font-size:17px;color:var(--text-primary);min-width:180px}
+.tl-lwhen{font-size:14px;color:var(--text-secondary)}
+.tl-lwhen em{color:var(--text-muted)}
+.tl-flag,.tl-gap{font-size:13px;margin-left:auto;padding:2px 8px;border-radius:2px}
+.tl-flag{background:color-mix(in srgb,var(--flag) 22%,transparent);color:var(--text-primary)}
+.tl-gap{background:var(--bg-active);color:var(--text-secondary)}
+.tl-unplaced{display:flex;flex-wrap:wrap;gap:8px}
+.tl-legend{margin-top:16px;font-size:13px;color:var(--text-muted)}
+.tl-legend .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
+.tl-legend .sw.ch{background:var(--accent)}.tl-legend .sw.ev{background:var(--flag)}
+
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
@@ -505,6 +589,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
     <div class="ntab" data-tab="continuity" onclick="navTab('continuity')">Cards</div>
     <div class="ntab" data-tab="scratch" onclick="navTab('scratch')">Cuts</div>
     <div class="ntab" data-tab="rules" onclick="navTab('rules')">Rules</div>
+    <div class="ntab" data-tab="timeline" onclick="navTab('timeline')">Timeline</div>
+    <div class="ntab" data-tab="stats" onclick="navTab('stats')">Stats</div>
     <div id="chapters-dropdown">
       <div id="chapters-list"></div>
       <button class="add-chapter-btn" onclick="openAddChapter()">+ New Chapter</button>
@@ -542,6 +628,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
           <button class="tool-btn" id="typewriter-btn" onclick="toggleTypewriter()">Typewriter</button>
           <button class="tool-btn" id="ch-sidebar-btn" onclick="toggleChSidebar()">Notes ›</button>
           <button class="tool-btn" onclick="addCommentFromSelection()" title="Comment on the selected text (Ctrl/Cmd + /)">Comment</button>
+          <button class="tool-btn" onclick="openWhen()" title="When this chapter happens in the story">When</button>
+          <button class="tool-btn" onclick="openFind()" title="Find and replace (Ctrl+H)">Find</button>
+          <button class="tool-btn" onclick="openHistory()" title="Earlier versions of this chapter">History</button>
+          <button class="tool-btn" id="listen-btn" onclick="toggleListen()" title="Read the chapter aloud (from the cursor, or the selection)">Listen</button>
           <button class="tool-btn" id="flags-btn" onclick="toggleStyleFlags()" title="Underline text that breaks your style rules">Style</button>
           <span id="flag-msg"></span>
         </div>
@@ -557,10 +647,15 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
             <div id="ch-sidebar-tabs">
               <div class="cstab active" onclick="switchChTab('notes',this)">Notes</div>
               <div class="cstab" onclick="switchChTab('comments',this)">Comments</div>
+              <div class="cstab" onclick="switchChTab('ref',this)">Ref</div>
             </div>
             <div id="ch-sidebar-content">
               <div id="chtab-notes">
                 <textarea class="notes-area" id="chapter-notes" placeholder="Reminders, things to fix, ideas for this chapter…" oninput="notesChanged()" rows="20"></textarea>
+              </div>
+              <div id="chtab-ref" style="display:none">
+                <select id="ref-select" class="ref-select" onchange="refChosen(this.value)"></select>
+                <div id="ref-body"></div>
               </div>
               <div id="chtab-comments" style="display:none">
                 <div id="comments-list"></div>
@@ -599,6 +694,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
     <div class="panel" id="bible-panel">
       <div class="doc-panel">
         <h1>Story Bible</h1>
+        <div class="bible-search"><input id="bible-search" type="search" placeholder="Search the Bible…" oninput="bibleSearch(this.value)"><span id="bible-search-note"></span></div>
         <div id="bible-sections"></div>
         <button class="btn" style="margin-top:14px" onclick="addBibleSection()">+ Add Section</button>
       </div>
@@ -620,6 +716,22 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;line-height:1.6">Track anything that must stay consistent across the book — timeline events, location details, physical descriptions, objects, relationships, rules.</p>
         <div id="continuity-categories"></div>
         <button class="btn" style="margin-top:8px" onclick="addContCategory()">+ Add Category</button>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="panel" id="timeline-panel">
+      <div class="doc-panel" style="max-width:1100px">
+        <h1>Story Timeline</h1>
+        <div id="timeline-body"></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="panel" id="stats-panel">
+      <div class="doc-panel">
+        <h1>Writing Stats</h1>
+        <div id="stats-body"></div>
       </div>
     </div>
 
@@ -722,7 +834,7 @@ function applyWritePrefs(){
 }
 
 function savePrefs(){
-  try{ localStorage.setItem(PREFS_KEY, JSON.stringify({theme:currentTheme, projectName:projectName, write:writePrefs, exp:exportPrefs})); }catch(e){}
+  try{ localStorage.setItem(PREFS_KEY, JSON.stringify({theme:currentTheme, projectName:projectName, write:writePrefs, exp:exportPrefs, tts:ttsPrefs})); }catch(e){}
 }
 
 function loadPrefs(){
@@ -734,6 +846,7 @@ function loadPrefs(){
       if(p.projectName) projectName = p.projectName;
       if(p.write) writePrefs = Object.assign(writePrefs, p.write);
       if(p.exp) exportPrefs = Object.assign(exportPrefs, p.exp);
+      if(p.tts) ttsPrefs = Object.assign(ttsPrefs, p.tts);
       applyWritePrefs();
       return true;
     }
@@ -751,6 +864,7 @@ function ensureMeta(){
   if(!state.meta.title && projectName) state.meta.title = projectName;
   if(!state.meta.uid) state.meta.uid = uuid4();
   if(!Array.isArray(state.rules)) state.rules = defaultRules();
+  ensureStats(); ensureTimeline();
 }
 function applyLanguage(){
   var lang = (state.meta && state.meta.language) || 'en';
@@ -826,6 +940,13 @@ function checkOnboarding(){
 // ═══════════════════════════════════════════════════════════
 var settingsSnapshot = null;
 
+function ttsVoiceOptions(){
+  var vs = ttsVoices();
+  var o = '<option value="">Automatic (' + (ttsLang() === 'el' ? 'Greek' : 'English') + ')</option>';
+  vs.forEach(function(v){ o += '<option value="' + esc(v.name) + '"' + (v.name === ttsPrefs.voice ? ' selected' : '') + '>' + esc(v.name) + '</option>'; });
+  return o;
+}
+
 function openSettings(){
   ensureMeta();
   var m = state.meta;
@@ -864,6 +985,14 @@ function openSettings(){
     +'<div class="set-row"><label>Text width</label><input id="set-width" type="range" min="520" max="980" step="20" value="'+writePrefs.width+'" oninput="writeSettingChanged()"><span class="set-val" id="set-width-v"></span></div>'
     +'<div class="write-preview" id="write-preview">The ceiling was the first thing I saw. Then the smell — salt and old smoke — and a voice that wasn’t mine saying my name. Το ταβάνι ήταν το πρώτο που είδα.</div>'
 
+    +'<div class="set-h">Goals (optional)</div>'
+    +'<div class="set-grid">'
+      +'<div><label>Daily word goal</label><input id="set-dgoal" type="number" min="0" step="50" value="'+(state.stats.dailyGoal||'')+'" placeholder="none"></div>'
+      +'<div><label>Book length target</label><input id="set-tgoal" type="number" min="0" step="1000" value="'+(state.stats.totalGoal||'')+'" placeholder="none"></div>'
+    +'</div>'
+    +'<div class="set-h">Read aloud</div>'
+    +'<div class="set-row"><label>Voice</label><select id="set-voice" style="margin:0">'+ttsVoiceOptions()+'</select></div>'
+    +'<div class="set-row"><label>Speed</label><input id="set-rate" type="range" min="0.6" max="1.5" step="0.05" value="'+ttsPrefs.rate+'" oninput="document.getElementById(\'set-rate-v\').textContent=parseFloat(this.value).toFixed(2)+\'×\'"><span class="set-val" id="set-rate-v">'+parseFloat(ttsPrefs.rate).toFixed(2)+'×</span></div>'
     +'<div class="set-h">Theme</div>'
     +'<div class="settings-themes">'+swatches+'</div>'
     +'<div class="modal-btns">'
@@ -908,6 +1037,12 @@ function saveSettings(){
   state.meta.bookNumber = val('set-booknum');
   state.meta.dedication = val('set-dedication');
   state.meta.copyright = val('set-copyright');
+  ensureStats();
+  state.stats.dailyGoal = Math.max(0, parseInt(val('set-dgoal'), 10) || 0);
+  state.stats.totalGoal = Math.max(0, parseInt(val('set-tgoal'), 10) || 0);
+  ttsPrefs.voice = val('set-voice');
+  ttsPrefs.rate = parseFloat(val('set-rate')) || 1;
+  updateTodayLabel();
   applyLanguage();
   savePrefs();
   saveToStorage();
@@ -948,7 +1083,7 @@ function startNewProject(){
     // Clear state
     state = {
       version:1, chapters:[], bible:[], characters:[], continuity:[], scratch:'',
-      activeChapterId:null, meta:defaultMeta(), rules:defaultRules()
+      activeChapterId:null, meta:defaultMeta(), rules:defaultRules(), stats:{days:{},dailyGoal:0,totalGoal:0}
     };
     projectName = newName || 'New Project';
     state.meta.title = projectName;
@@ -1075,7 +1210,7 @@ function saveToStorage(){
     localStorage.setItem(STORAGE_KEY, payload);
     localStorage.setItem(RECOVERY_KEY, payload);
     setAutosaveIndicator('saved');
-  } catch(e){ console.warn('localStorage save failed', e); }
+  } catch(e){ console.warn('localStorage save failed', e); storageFail(); }
 }
 
 function scheduleAutosave(){
@@ -1128,17 +1263,6 @@ function dismissRecovery(){
 // ═══════════════════════════════════════════════════════════
 // VERSIONS
 // ═══════════════════════════════════════════════════════════
-function saveVersion(label){
-  try {
-    var versions = JSON.parse(localStorage.getItem(VERSIONS_KEY)||'[]');
-    state.scratch = document.getElementById('scratch-area').value || state.scratch;
-    versions.unshift({ ts: Date.now(), label: label || ('v' + (versions.length+1)), data: JSON.stringify(state) });
-    if(versions.length > 20) versions = versions.slice(0,20);
-    localStorage.setItem(VERSIONS_KEY, JSON.stringify(versions));
-    toast('Version saved: ' + (label || 'v'+(versions.length)));
-  } catch(e){ toast('Could not save version.'); }
-}
-
 function openVersions(){
   var versions = [];
   try { versions = JSON.parse(localStorage.getItem(VERSIONS_KEY)||'[]'); } catch(e){}
@@ -2288,6 +2412,11 @@ function showPanel(name){
   });
   if(name==='tracker') renderBeatTracker();
   if(name==='rules') renderRules();
+  if(name==='stats') renderStats();
+  if(name==='timeline') renderTimeline();
+  if(name==='bible'){ renderBible(); var bs = document.getElementById('bible-search'); if(bs) bs.value = ''; var bn = document.getElementById('bible-search-note'); if(bn) bn.textContent = ''; }
+  if(name==='chars') renderChars();
+  if(name==='continuity') renderContinuity();
 }
 
 document.addEventListener('click', function(e){
@@ -2313,6 +2442,7 @@ function renderChapters(){
       +(ch.comments&&ch.comments.length?'<span class="ch-wc" style="color:var(--accent-soft)">'+ch.comments.length+' 💬</span>':'')
       +(ch.updatedAt?'<span class="ch-updated">'+fmtDate(ch.updatedAt)+'</span>':'')+'</div>';
     div.addEventListener('click', function(){ openChapter(ch.id); });
+    wireChapterDrag(div, ch);
     list.appendChild(div);
   });
 }
@@ -2350,14 +2480,6 @@ function statusChanged(){
 function notesChanged(){
   var ch = state.chapters.find(function(c){ return c.id===state.activeChapterId; });
   if(ch){ ch.notes = document.getElementById('chapter-notes').value; scheduleAutosave(); }
-}
-
-function updateWordCount(){
-  var body = document.getElementById('chapter-body').value;
-  var w = wc(body);
-  document.getElementById('word-count').textContent = w.toLocaleString()+' words';
-  var delta = Math.max(0, w - sessionBaseWc);
-  document.getElementById('session-wc').textContent = 'Session: '+delta.toLocaleString()+' words';
 }
 
 function deleteChapter(id, e){
@@ -2425,6 +2547,9 @@ function switchChTab(name, el){
   el.classList.add('active');
   document.getElementById('chtab-notes').style.display = name==='notes' ? '' : 'none';
   document.getElementById('chtab-comments').style.display = name==='comments' ? '' : 'none';
+  document.getElementById('chtab-ref').style.display = name==='ref' ? '' : 'none';
+  document.getElementById('ch-sidebar').classList.toggle('wide', name==='ref');
+  if(name==='ref') renderRef();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2563,6 +2688,7 @@ function computeSpans(ch, text){
     }
   });
   if(pendingRange && pendingRange.end <= text.length) spans.push({a: pendingRange.start, b: pendingRange.end, cls: 'cm cm-on'});
+  if(ttsRange && ttsRange.b <= text.length) spans.push({a: ttsRange.a, b: ttsRange.b, cls: 'tts'});
   var flags = 0;
   if(!focusMode){
     var sm = styleMatches(text);
@@ -2636,9 +2762,10 @@ function bodyChanged(){
   if(!ch) return;
   var ta = document.getElementById('chapter-body');
   var nv = ta.value;
-  if(nv !== lastBody){ syncRanges(ch, lastBody, nv); lastBody = nv; }
+  if(nv !== lastBody){ maybeAutoSnapshot(ch, lastBody); syncRanges(ch, lastBody, nv); lastBody = nv; }
   ch.body = nv;
   ch.updatedAt = Date.now();
+  var nw = wc(nv); addDayWords(nw - lastWc); lastWc = nw;
   updateWordCount(); renderChapters(); scheduleAutosave();
   autosizeBody(); renderBackdrop();
 }
@@ -2660,8 +2787,10 @@ function openChapter(id){
   migrateComments(ch);
   document.getElementById('status-select').value = ch.status || 'outlined';
   document.getElementById('chapter-notes').value = ch.notes || '';
-  sessionBaseWc = wc(ch.body);
+  sessionBaseWc = wc(ch.body); lastWc = wc(ch.body);
+  if(ttsState.on) stopListening();
   updateWordCount(); renderComments(); renderChapters(); updateSelPreview();
+  if(chSidebarOpen && document.getElementById('chtab-ref').style.display !== 'none') renderRef();
   document.getElementById('editor-wrap').scrollTop = 0;
   autosizeBody(); paintBackdrop();
 }
@@ -2711,7 +2840,11 @@ function onBodySelection(fromClick){
     if(found){
       var rule = (state.rules || []).find(function(r){ return r.id === found.rid; });
       msg.textContent = rule ? '⚑ ' + rule.label + (rule.note ? ' — ' + rule.note : '') : '';
-    } else msg.textContent = '';
+    } else {
+      var nm = (s === e) ? nameAtCaret(text, s) : null;
+      msg.textContent = nm ? '◆ ' + nm.label : '';
+      if(nm) refSelect(nm.kind, nm.id);
+    }
   }
   updateSelPreview();
   if(changed) renderBackdrop();
@@ -2860,6 +2993,757 @@ function deleteComment(cmId, e){
   ch.comments = (ch.comments || []).filter(function(c){ return c.id !== cmId; });
   if(activeCommentId === cmId) activeCommentId = null;
   renderComments(); renderChapters(); renderBackdrop(); scheduleAutosave();
+}
+
+// ═══════════════════════════════════════════════════════════
+// BATCH 3 — safety, stats & goals, chapter history + compare,
+// find & replace, reference pane, names under the cursor,
+// read aloud, drag & drop chapters, Bible search
+// ═══════════════════════════════════════════════════════════
+
+// ── Storage safety: never fail silently ─────────────────────
+function storageFail(){
+  var el = document.getElementById('autosave-indicator');
+  if(el){ el.className = 'saving'; el.textContent = '⚠ not saved'; }
+  toast('Browser storage is full, so your latest changes are NOT saved. Download a backup now (Versions → Download), then delete old versions.', 9000);
+}
+
+function saveVersion(label){
+  try {
+    var versions = JSON.parse(localStorage.getItem(VERSIONS_KEY) || '[]');
+    state.scratch = document.getElementById('scratch-area').value || state.scratch;
+    versions.unshift({ts: Date.now(), label: label || ('v' + (versions.length + 1)), data: JSON.stringify(state)});
+    if(versions.length > 12) versions = versions.slice(0, 12);
+    var total = function(){ return versions.reduce(function(n, v){ return n + v.data.length; }, 0); };
+    while(versions.length > 2 && total() > 1600000) versions.pop();
+    for(;;){
+      try{ localStorage.setItem(VERSIONS_KEY, JSON.stringify(versions)); break; }
+      catch(e){ if(versions.length <= 1) throw e; versions.pop(); }
+    }
+    toast('Version saved: ' + (label || 'v' + versions.length));
+  } catch(e){ toast('Could not save a version (storage is full). Download a backup instead.', 5000); }
+}
+
+// ── Day-by-day word log, goals, streak ──────────────────────
+function dayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function ensureStats(){
+  if(!state.stats || typeof state.stats !== 'object') state.stats = {};
+  if(!state.stats.days) state.stats.days = {};
+  if(typeof state.stats.dailyGoal !== 'number') state.stats.dailyGoal = 0;
+  if(typeof state.stats.totalGoal !== 'number') state.stats.totalGoal = 0;
+}
+function addDayWords(delta){
+  if(!delta) return;
+  ensureStats();
+  var k = dayKey();
+  state.stats.days[k] = (state.stats.days[k] || 0) + delta;
+}
+function wordsOn(d){ ensureStats(); return Math.max(0, state.stats.days[dayKey(d)] || 0); }
+function wordsLastDays(n){
+  var sum = 0, d = new Date();
+  for(var i = 0; i < n; i++){ sum += wordsOn(d); d.setDate(d.getDate() - 1); }
+  return sum;
+}
+function streakDays(){
+  var d = new Date(), n = 0;
+  if(wordsOn(d) === 0) d.setDate(d.getDate() - 1);   // today not started yet doesn't break it
+  while(wordsOn(d) > 0){ n++; d.setDate(d.getDate() - 1); if(n > 3650) break; }
+  return n;
+}
+function novelWords(){ return state.chapters.reduce(function(n, c){ return n + wc(c.body); }, 0); }
+
+function updateTodayLabel(){
+  var el = document.getElementById('session-wc'); if(!el) return;
+  ensureStats();
+  var t = wordsOn(), g = state.stats.dailyGoal;
+  el.textContent = 'Today: ' + t.toLocaleString() + (g ? ' / ' + g.toLocaleString() : '') + ' words' + (g && t >= g ? ' ✓' : '');
+}
+
+function updateWordCount(){
+  var body = document.getElementById('chapter-body').value;
+  var w = wc(body);
+  document.getElementById('word-count').textContent = w.toLocaleString() + ' words';
+  updateTodayLabel();
+}
+
+function renderStats(){
+  ensureStats();
+  var box = document.getElementById('stats-body'); if(!box) return;
+  var total = novelWords(), st = {outlined: 0, draft: 0, written: 0, edited: 0};
+  state.chapters.forEach(function(c){ st[c.status || 'outlined']++; });
+  var n = state.chapters.length, avg = n ? Math.round(total / n) : 0;
+  var g = state.stats.dailyGoal, tg = state.stats.totalGoal, today = wordsOn();
+  var days = [], best = 0, d = new Date();
+  for(var i = 29; i >= 0; i--){
+    var dd = new Date(); dd.setDate(dd.getDate() - i);
+    var v = wordsOn(dd); days.push({k: dayKey(dd), v: v}); if(v > best) best = v;
+  }
+  var bars = days.map(function(x){
+    var h = best ? Math.max(x.v ? 4 : 1, Math.round(x.v / best * 100)) : 1;
+    return '<div class="bar" title="' + x.k + ': ' + x.v.toLocaleString() + ' words" style="height:' + h + '%"></div>';
+  }).join('');
+  function card(label, val, sub){ return '<div class="stat-card"><div class="stat-val">' + val + '</div><div class="stat-label">' + label + '</div>' + (sub ? '<div class="stat-sub">' + sub + '</div>' : '') + '</div>'; }
+  function prog(label, cur, goal){
+    if(!goal) return '';
+    var pct = Math.min(100, Math.round(cur / goal * 100));
+    return '<div class="prog"><div class="prog-top"><span>' + label + '</span><span>' + cur.toLocaleString() + ' / ' + goal.toLocaleString() + ' · ' + pct + '%</span></div><div class="prog-bar"><div style="width:' + pct + '%"></div></div></div>';
+  }
+  box.innerHTML =
+    '<div class="stat-grid">'
+      + card('Novel total', total.toLocaleString(), 'words in ' + n + ' chapter' + (n === 1 ? '' : 's'))
+      + card('Today', today.toLocaleString(), g ? 'goal ' + g.toLocaleString() : 'no daily goal set')
+      + card('Last 7 days', wordsLastDays(7).toLocaleString())
+      + card('Last 30 days', wordsLastDays(30).toLocaleString())
+      + card('Writing streak', streakDays() + ' day' + (streakDays() === 1 ? '' : 's'), 'consecutive days with new words')
+      + card('Average chapter', avg.toLocaleString(), 'words')
+    + '</div>'
+    + prog('Today’s goal', today, g) + prog('Book length target', total, tg)
+    + '<div class="set-h">Last 30 days</div><div class="bars">' + bars + '</div>'
+    + '<div class="set-h">Chapters by status</div>'
+    + '<div class="stat-status">' + ['outlined', 'draft', 'written', 'edited'].map(function(k){ return '<span class="status-pill ' + STATUS_CLS[k] + '">' + STATUS_LABELS[k] + ' · ' + st[k] + '</span>'; }).join(' ') + '</div>'
+    + '<p class="hint" style="margin-top:18px">Daily and total goals are optional. Set them in Settings → Goals. Deleting text subtracts from the day, so the number is net new words.</p>';
+}
+
+// ── Chapter history (separate storage, size-capped) ─────────
+var HIST_KEY = 'sandglass_hist_v1', HIST_MAX = 12, HIST_CAP = 1200000, lastAutoSnap = {};
+function histLoad(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function histSave(h){
+  function size(){ return JSON.stringify(h).length; }
+  var guard = 0;
+  while(size() > HIST_CAP && guard++ < 500){
+    var oldest = null, oid = null;
+    Object.keys(h).forEach(function(id){ var a = h[id]; if(a.length > 1){ var s = a[a.length - 1]; if(!oldest || s.ts < oldest.ts){ oldest = s; oid = id; } } });
+    if(!oid) break;
+    h[oid].pop();
+  }
+  try{ localStorage.setItem(HIST_KEY, JSON.stringify(h)); }
+  catch(e){ Object.keys(h).forEach(function(id){ h[id] = h[id].slice(0, 2); }); try{ localStorage.setItem(HIST_KEY, JSON.stringify(h)); }catch(e2){} }
+}
+function snapshotText(chId, title, body, label){
+  if(!body || body.length < 20) return false;
+  var h = histLoad(), arr = h[chId] = h[chId] || [];
+  if(arr[0] && arr[0].body === body) return false;
+  arr.unshift({ts: Date.now(), label: label || 'auto', title: title || '', body: body});
+  if(arr.length > HIST_MAX) arr.length = HIST_MAX;
+  histSave(h);
+  lastAutoSnap[chId] = Date.now();
+  return true;
+}
+function maybeAutoSnapshot(ch, prevBody){
+  var last = lastAutoSnap[ch.id];
+  if(last === undefined){ var a = (histLoad()[ch.id] || [])[0]; last = lastAutoSnap[ch.id] = a ? a.ts : 0; }
+  if(Date.now() - last > 10 * 60 * 1000 && prevBody && prevBody.length > 50) snapshotText(ch.id, ch.title, prevBody, 'auto');
+}
+
+function fmtWhen(ts){ return fmtDate(ts); }
+
+function openHistory(){
+  var ch = curChapter(); if(!ch){ toast('Open a chapter first.'); return; }
+  var snaps = histLoad()[ch.id] || [];
+  var rows = snaps.length ? snaps.map(function(s, i){
+    return '<div class="version-item"><div><div class="version-meta">' + esc(s.label || 'snapshot') + ' · ' + wc(s.body).toLocaleString() + ' words</div><div class="version-date">' + fmtWhen(s.ts) + '</div></div>'
+      + '<div style="display:flex;gap:6px"><button class="btn" onclick="compareSnapshot(' + i + ')">Compare</button>'
+      + '<button class="btn" onclick="restoreSnapshot(' + i + ')">Restore</button>'
+      + '<button class="btn" onclick="deleteSnapshot(' + i + ')">✕</button></div></div>';
+  }).join('') : '<div style="color:var(--text-muted);font-size:14px;padding:10px 0">No earlier versions of this chapter yet. They are saved automatically while you write (about every 10 minutes), and before a restore or a replace-all.</div>';
+  openModal('<h2>Chapter history — ' + esc(ch.title || 'Untitled') + '</h2>'
+    + '<div style="margin-bottom:14px;display:flex;gap:8px"><input id="snap-label" placeholder="Label for this moment (optional)…" style="flex:1;margin:0"><button class="btn accent" onclick="saveSnapshotNow()">Save snapshot</button></div>'
+    + '<div style="max-height:340px;overflow-y:auto">' + rows + '</div>'
+    + '<div class="modal-btns" style="margin-top:14px"><button class="btn" onclick="closeModal()">Close</button></div>', true);
+}
+function saveSnapshotNow(){
+  var ch = curChapter(); if(!ch) return;
+  var label = (document.getElementById('snap-label') || {}).value || 'manual';
+  var ok = snapshotText(ch.id, ch.title, ch.body, label.trim() || 'manual');
+  toast(ok ? 'Snapshot saved.' : 'Nothing new to save.');
+  openHistory();
+}
+function deleteSnapshot(i){
+  var ch = curChapter(); if(!ch) return;
+  var h = histLoad(); if(h[ch.id]){ h[ch.id].splice(i, 1); histSave(h); }
+  openHistory();
+}
+function restoreSnapshot(i, silent){
+  var ch = curChapter(); if(!ch) return;
+  var s = (histLoad()[ch.id] || [])[i]; if(!s) return;
+  snapshotText(ch.id, ch.title, ch.body, 'before restore');
+  var old = ch.body || '';
+  ch.body = s.body; if(s.title) ch.title = s.title;
+  syncRanges(ch, old, ch.body); lastBody = ch.body;
+  var ta = document.getElementById('chapter-body'); ta.value = ch.body;
+  document.getElementById('chapter-title-input').value = ch.title;
+  ch.updatedAt = Date.now(); lastWc = wc(ch.body); addDayWords(0);
+  updateWordCount(); renderChapters(); renderComments(); autosizeBody(); paintBackdrop(); scheduleAutosave();
+  closeModal(); toast('Version restored. The previous text was saved as a snapshot.');
+}
+
+// word-level diff
+function lcsOps(a, b){
+  var n = a.length, m = b.length, W = m + 1;
+  var dp = new Uint16Array((n + 1) * W);
+  for(var i = n - 1; i >= 0; i--) for(var j = m - 1; j >= 0; j--){
+    dp[i * W + j] = a[i] === b[j] ? dp[(i + 1) * W + j + 1] + 1 : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+  }
+  var ops = [], x = 0, y = 0;
+  while(x < n && y < m){
+    if(a[x] === b[y]){ ops.push(['=', a[x]]); x++; y++; }
+    else if(dp[(x + 1) * W + y] >= dp[x * W + y + 1]){ ops.push(['-', a[x]]); x++; }
+    else { ops.push(['+', b[y]]); y++; }
+  }
+  while(x < n) ops.push(['-', a[x++]]);
+  while(y < m) ops.push(['+', b[y++]]);
+  return ops;
+}
+function wordDiffHtml(oldLine, newLine){
+  var A = oldLine.split(/(\s+)/).filter(function(t){ return t !== ''; }), B = newLine.split(/(\s+)/).filter(function(t){ return t !== ''; });
+  if(A.length * B.length > 160000) return '<span class="df-del">' + esc(oldLine) + '</span> <span class="df-add">' + esc(newLine) + '</span>';
+  var out = '', cur = null, buf = '';
+  function flush(){ if(!buf) return; out += cur === '=' ? esc(buf) : '<span class="' + (cur === '+' ? 'df-add' : 'df-del') + '">' + esc(buf) + '</span>'; buf = ''; }
+  lcsOps(A, B).forEach(function(op){ if(op[0] !== cur){ flush(); cur = op[0]; } buf += op[1]; });
+  flush();
+  return out;
+}
+function diffHtml(oldText, newText){
+  var A = oldText.split('\n'), B = newText.split('\n');
+  if(A.length * B.length > 1000000) return '<p class="hint">This chapter is too long to compare line by line.</p>';
+  var ops = lcsOps(A, B), html = '', i = 0;
+  while(i < ops.length){
+    if(ops[i][0] === '='){ html += '<div class="df-line">' + (ops[i][1] === '' ? '&nbsp;' : esc(ops[i][1])) + '</div>'; i++; continue; }
+    var dels = [], adds = [];
+    while(i < ops.length && ops[i][0] !== '='){ (ops[i][0] === '-' ? dels : adds).push(ops[i][1]); i++; }
+    var k = Math.max(dels.length, adds.length);
+    for(var j = 0; j < k; j++){
+      if(j < dels.length && j < adds.length) html += '<div class="df-line">' + wordDiffHtml(dels[j], adds[j]) + '</div>';
+      else if(j < dels.length) html += '<div class="df-line">' + (dels[j] === '' ? '&nbsp;' : '<span class="df-del">' + esc(dels[j]) + '</span>') + '</div>';
+      else html += '<div class="df-line">' + (adds[j] === '' ? '&nbsp;' : '<span class="df-add">' + esc(adds[j]) + '</span>') + '</div>';
+    }
+  }
+  return html;
+}
+function compareSnapshot(i){
+  var ch = curChapter(); if(!ch) return;
+  var s = (histLoad()[ch.id] || [])[i]; if(!s) return;
+  openModal('<h2>Compare — ' + esc(s.label || 'snapshot') + ' · ' + fmtWhen(s.ts) + '</h2>'
+    + '<p class="hint" style="margin:-4px 0 10px"><span class="df-del">Red</span> was in the earlier version and is gone now. <span class="df-add">Green</span> is new since then.</p>'
+    + '<div class="diff-box">' + diffHtml(s.body || '', ch.body || '') + '</div>'
+    + '<div class="modal-btns"><button class="btn" onclick="openHistory()">Back</button><button class="btn accent" onclick="restoreSnapshot(' + i + ')">Restore this version</button></div>', true);
+}
+
+// ── Find & replace ──────────────────────────────────────────
+var findHits = [];
+function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function buildFindRegex(q, o){
+  if(!q) return null;
+  var src = o.regex ? q : escapeRe(q);
+  if(o.word) src = '(?<![\\p{L}\\p{N}_])(?:' + src + ')(?![\\p{L}\\p{N}_])';
+  try{ return new RegExp(src, 'g' + (o.cs ? '' : 'i') + 'u'); }
+  catch(e){ try{ return new RegExp(src, 'g' + (o.cs ? '' : 'i')); }catch(e2){ return null; } }
+}
+function findOpts(){
+  var v = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+  var c = function(id){ var el = document.getElementById(id); return !!(el && el.checked); };
+  return {q: v('find-q'), r: v('find-r'), cs: c('find-cs'), word: c('find-word'), regex: c('find-regex'), all: v('find-scope') === 'all'};
+}
+function openFind(){
+  var sel = '';
+  var ta = document.getElementById('chapter-body');
+  if(ta && curChapter() && ta.selectionStart !== ta.selectionEnd) sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).split('\n')[0].slice(0, 80);
+  openModal('<h2>Find &amp; replace</h2>'
+    + '<label>Find</label><input id="find-q" type="text" value="' + esc(sel) + '" onkeydown="if(event.key===\'Enter\')runFind()">'
+    + '<label>Replace with</label><input id="find-r" type="text" placeholder="Leave empty to delete the matches">'
+    + '<div style="display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 8px">'
+      + '<label class="opt-row"><input type="checkbox" id="find-cs"> Match case</label>'
+      + '<label class="opt-row"><input type="checkbox" id="find-word"> Whole word</label>'
+      + '<label class="opt-row"><input type="checkbox" id="find-regex"> Pattern (regex)</label>'
+    + '</div>'
+    + '<label>Where</label><select id="find-scope"><option value="one">This chapter</option><option value="all" selected>Whole book</option></select>'
+    + '<div id="find-out" style="margin-top:6px"></div>'
+    + '<div class="modal-btns"><button class="btn" onclick="closeModal()">Close</button><button class="btn" onclick="runFind()">Find all</button><button class="btn accent" onclick="runReplaceAll()">Replace all</button></div>', true);
+  setTimeout(function(){ var el = document.getElementById('find-q'); if(el){ el.focus(); el.select(); } }, 50);
+}
+function collectFind(o){
+  var re = buildFindRegex(o.q, o);
+  if(!re) return null;
+  var chapters = o.all ? state.chapters : [curChapter()].filter(Boolean);
+  var hits = [], total = 0;
+  chapters.forEach(function(ch){
+    var text = ch.body || '', m; re.lastIndex = 0;
+    while((m = re.exec(text)) !== null){
+      if(m[0].length === 0){ re.lastIndex++; continue; }
+      total++;
+      if(hits.length < 400){
+        var a = Math.max(0, m.index - 45), b = Math.min(text.length, m.index + m[0].length + 45);
+        hits.push({id: ch.id, ci: state.chapters.indexOf(ch), a: m.index, b: m.index + m[0].length, pre: text.slice(a, m.index).replace(/\s+/g, ' '), hit: m[0], post: text.slice(m.index + m[0].length, b).replace(/\s+/g, ' ')});
+      }
+    }
+  });
+  return {hits: hits, total: total};
+}
+function runFind(){
+  var o = findOpts(), out = document.getElementById('find-out');
+  if(!o.q){ out.innerHTML = ''; return; }
+  var r = collectFind(o);
+  if(!r){ out.innerHTML = '<p class="hint" style="color:var(--flag)">That pattern is not valid.</p>'; return; }
+  findHits = r.hits;
+  if(!r.total){ out.innerHTML = '<p class="hint">No matches.</p>'; return; }
+  out.innerHTML = '<p class="hint" style="margin-bottom:8px">' + r.total + ' match' + (r.total === 1 ? '' : 'es') + (r.total > findHits.length ? ' (showing the first ' + findHits.length + ')' : '') + '. Click one to jump to it.</p>'
+    + '<div style="max-height:260px;overflow-y:auto">' + findHits.map(function(x, i){
+      return '<div class="scan-item" onclick="jumpToFind(' + i + ')"><div class="scan-where">' + (x.ci + 1) + '. ' + esc(state.chapters[x.ci].title || 'Untitled') + '</div><div class="scan-ex">…' + esc(x.pre) + '<mark>' + esc(x.hit) + '</mark>' + esc(x.post) + '…</div></div>';
+    }).join('') + '</div>';
+}
+function jumpToFind(i){
+  var x = findHits[i]; if(!x) return;
+  closeModal(); openChapter(x.id);
+  var ta = document.getElementById('chapter-body');
+  ta.focus({preventScroll: true}); ta.setSelectionRange(x.a, x.b);
+  setTimeout(function(){ scrollToOffset(x.a, false); }, 30);
+}
+function runReplaceAll(){
+  var o = findOpts(), out = document.getElementById('find-out');
+  if(!o.q){ return; }
+  var r = collectFind(o);
+  if(!r){ out.innerHTML = '<p class="hint" style="color:var(--flag)">That pattern is not valid.</p>'; return; }
+  if(!r.total){ out.innerHTML = '<p class="hint">No matches to replace.</p>'; return; }
+  var ids = {}; r.hits.forEach(function(h){ ids[h.id] = 1; });
+  out.innerHTML = '<div class="confirm-box"><p>Replace <strong>' + r.total + '</strong> match' + (r.total === 1 ? '' : 'es') + ' with “' + esc(o.r) + '”? Each changed chapter is saved to its history first, so you can undo this.</p>'
+    + '<button class="btn danger" onclick="doReplaceAll()">Yes, replace all</button></div>';
+}
+function doReplaceAll(){
+  var o = findOpts();
+  var re = buildFindRegex(o.q, o); if(!re) return;
+  var chapters = o.all ? state.chapters : [curChapter()].filter(Boolean), count = 0, touched = 0;
+  chapters.forEach(function(ch){
+    var old = ch.body || '', n = 0;
+    var neu = old.replace(re, function(){ n++; if(o.regex){ var args = Array.prototype.slice.call(arguments); return o.r.replace(/\$(\d+|&)/g, function(_, g){ return g === '&' ? args[0] : (args[parseInt(g, 10)] || ''); }); } return o.r; });
+    if(!n || neu === old) return;
+    snapshotText(ch.id, ch.title, old, 'before replace');
+    syncRanges(ch, old, neu);
+    ch.body = neu; ch.updatedAt = Date.now();
+    count += n; touched++;
+    if(ch.id === state.activeChapterId){ lastBody = neu; document.getElementById('chapter-body').value = neu; }
+  });
+  if(curChapter()){ lastWc = wc(curChapter().body); autosizeBody(); paintBackdrop(); renderComments(); updateWordCount(); }
+  renderChapters(); renderBeatTracker(); scheduleAutosave();
+  closeModal(); toast('Replaced ' + count + ' in ' + touched + ' chapter' + (touched === 1 ? '' : 's') + '.');
+}
+
+// ── Reference pane (bible / cast / cards beside the text) ───
+var refSel = null;
+function refList(){
+  var out = [];
+  state.characters.forEach(function(c){ out.push({kind: 'char', id: c.id, label: 'Cast: ' + c.name}); });
+  state.bible.forEach(function(b){ out.push({kind: 'bible', id: b.id, label: 'Bible: ' + b.label}); });
+  (state.continuity || []).forEach(function(cat){ (cat.cards || []).forEach(function(cd){ out.push({kind: 'card', id: cd.id, cat: cat.id, label: 'Card: ' + cd.title}); }); });
+  return out;
+}
+function refSelect(kind, id){
+  refSel = {kind: kind, id: id};
+  if(chSidebarOpen && document.getElementById('chtab-ref').style.display !== 'none') renderRef();
+}
+function refChosen(v){ var i = v.indexOf(':'); refSelect(v.slice(0, i), v.slice(i + 1)); }
+function renderRef(){
+  var box = document.getElementById('ref-body'), selEl = document.getElementById('ref-select');
+  if(!box || !selEl) return;
+  var list = refList();
+  if(!list.length){ selEl.innerHTML = ''; box.innerHTML = '<p class="hint">Nothing to show yet. Add characters, Bible sections or cards and they appear here, beside your text.</p>'; return; }
+  if(!refSel || !list.some(function(x){ return x.kind === refSel.kind && x.id === refSel.id; })) refSel = {kind: list[0].kind, id: list[0].id};
+  selEl.innerHTML = list.map(function(x){ return '<option value="' + x.kind + ':' + x.id + '"' + (x.kind === refSel.kind && x.id === refSel.id ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join('');
+  box.innerHTML = '';
+  function area(value, onInput, rows){
+    var t = document.createElement('textarea'); t.className = 'ref-area'; t.rows = rows || 3; t.value = value || '';
+    t.addEventListener('input', function(){ onInput(t.value); t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; });
+    setTimeout(function(){ t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }, 0);
+    return t;
+  }
+  function label(txt){ var l = document.createElement('div'); l.className = 'ref-label'; l.textContent = txt; return l; }
+  if(refSel.kind === 'char'){
+    var c = state.characters.find(function(x){ return x.id === refSel.id; }); if(!c) return;
+    var h = document.createElement('div'); h.className = 'ref-title'; h.innerHTML = esc(c.name) + (c.role ? '<span>' + esc(c.role) + '</span>' : ''); box.appendChild(h);
+    Object.keys(c.fields || {}).forEach(function(k){ box.appendChild(label(k)); box.appendChild(area(c.fields[k], function(v){ c.fields[k] = v; scheduleAutosave(); })); });
+  } else if(refSel.kind === 'bible'){
+    var b = state.bible.find(function(x){ return x.id === refSel.id; }); if(!b) return;
+    var h2 = document.createElement('div'); h2.className = 'ref-title'; h2.textContent = b.label; box.appendChild(h2);
+    box.appendChild(area(b.content, function(v){ b.content = v; scheduleAutosave(); }, 8));
+  } else {
+    var card = null, cat = null;
+    (state.continuity || []).forEach(function(ct){ (ct.cards || []).forEach(function(cd){ if(cd.id === refSel.id){ card = cd; cat = ct; } }); });
+    if(!card) return;
+    var h3 = document.createElement('div'); h3.className = 'ref-title'; h3.innerHTML = esc(card.title) + '<span>' + esc(cat.category) + '</span>'; box.appendChild(h3);
+    box.appendChild(area(card.body, function(v){ card.body = v; scheduleAutosave(); }, 8));
+  }
+}
+
+// ── Names under the cursor ──────────────────────────────────
+function nameIndex(){
+  var out = [];
+  state.characters.forEach(function(c){
+    var n = (c.name || '').trim(); if(n.length < 2) return;
+    out.push({kind: 'char', id: c.id, name: n, label: c.name + (c.role ? ' — ' + c.role : '')});
+    var first = n.split(/\s+/)[0];
+    if(first.length >= 3 && first !== n) out.push({kind: 'char', id: c.id, name: first, label: c.name + (c.role ? ' — ' + c.role : '')});
+  });
+  (state.continuity || []).forEach(function(cat){ (cat.cards || []).forEach(function(cd){
+    var t = (cd.title || '').trim(); if(t.length < 3) return;
+    out.push({kind: 'card', id: cd.id, name: t, label: cat.category + ': ' + t});
+  }); });
+  return out.sort(function(a, b){ return b.name.length - a.name.length; });
+}
+function nameAtCaret(text, pos){
+  var a = Math.max(0, pos - 60), b = Math.min(text.length, pos + 60), win = text.slice(a, b), found = null;
+  nameIndex().some(function(n){
+    var re = new RegExp('(?<![\\p{L}\\p{N}])' + escapeRe(n.name) + '(?![\\p{L}\\p{N}])', 'giu'), m;
+    while((m = re.exec(win)) !== null){
+      var s = a + m.index, e = s + m[0].length;
+      if(pos >= s && pos <= e){ found = n; return true; }
+    }
+    return false;
+  });
+  return found;
+}
+
+// ── Read aloud ──────────────────────────────────────────────
+var ttsState = {on: false, chunks: [], idx: 0};
+var ttsRange = null;
+var ttsPrefs = {rate: 1, voice: ''};
+function ttsLang(){ return (state.meta && state.meta.language === 'el') ? 'el' : 'en'; }
+function ttsVoices(){
+  if(!window.speechSynthesis) return [];
+  var want = ttsLang();
+  return speechSynthesis.getVoices().filter(function(v){ return (v.lang || '').toLowerCase().indexOf(want) === 0; });
+}
+function ttsPickVoice(){
+  var vs = ttsVoices();
+  if(ttsPrefs.voice){ var f = vs.find(function(v){ return v.name === ttsPrefs.voice; }); if(f) return f; }
+  return vs.find(function(v){ return /natural|online/i.test(v.name); }) || vs[0] || null;
+}
+function ttsBuildChunks(text, from, to){
+  var chunks = [], off = 0;
+  text.split('\n').forEach(function(line){
+    var ls = off, le = off + line.length; off = le + 1;
+    if(le <= from || ls >= to) return;
+    var t = line.trim(); if(!t || SCENE_RE.test(t)) return;
+    var re = /[^.!?…;»”"]+[.!?…»”"]*\s*/g, m, cur = null;
+    var pieces = [];
+    while((m = re.exec(line)) !== null){ if(m[0].trim()) pieces.push({a: ls + m.index, b: ls + m.index + m[0].length}); }
+    if(!pieces.length) pieces.push({a: ls, b: le});
+    pieces.forEach(function(p){
+      if(cur && (cur.b - cur.a) + (p.b - p.a) < 220){ cur.b = p.b; } else { if(cur) chunks.push(cur); cur = {a: p.a, b: p.b}; }
+    });
+    if(cur) chunks.push(cur);
+  });
+  return chunks.filter(function(c){ return c.b > from && c.a < to; });
+}
+function ttsSpeak(){
+  if(!ttsState.on) return;
+  var ta = document.getElementById('chapter-body');
+  if(ttsState.idx >= ttsState.chunks.length){ stopListening(); return; }
+  var c = ttsState.chunks[ttsState.idx];
+  var u = new SpeechSynthesisUtterance(ta.value.slice(c.a, c.b).replace(/[*_]/g, '').replace(/\s+/g, ' ').trim());
+  var v = ttsPickVoice(); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = ttsLang() === 'el' ? 'el-GR' : 'en-GB';
+  u.rate = ttsPrefs.rate || 1;
+  u.onend = function(){ if(ttsState.on){ ttsState.idx++; ttsSpeak(); } };
+  u.onerror = function(e){ if(ttsState.on && e.error !== 'interrupted' && e.error !== 'canceled'){ stopListening(); toast('Read aloud stopped: ' + e.error); } };
+  ttsRange = {a: c.a, b: c.b};
+  renderBackdrop(); scrollToOffset(c.a, true);
+  speechSynthesis.speak(u);
+}
+function toggleListen(){
+  if(!window.speechSynthesis){ toast('This browser cannot read aloud.'); return; }
+  if(ttsState.on){ stopListening(); return; }
+  var ch = curChapter(); if(!ch){ toast('Open a chapter first.'); return; }
+  var ta = document.getElementById('chapter-body'), from = 0, to = ta.value.length;
+  if(ta.selectionStart !== ta.selectionEnd){ from = ta.selectionStart; to = ta.selectionEnd; }
+  else if(ta.selectionStart > 0 && document.activeElement === ta) from = ta.selectionStart;
+  var chunks = ttsBuildChunks(ta.value, from, to);
+  if(!chunks.length){ toast('Nothing to read.'); return; }
+  if(!ttsVoices().length && ttsLang() === 'el') toast('No Greek voice found on this device; it will use the default voice.', 4500);
+  ttsState = {on: true, chunks: chunks, idx: 0};
+  document.getElementById('listen-btn').textContent = 'Stop';
+  document.getElementById('listen-btn').classList.add('active');
+  speechSynthesis.cancel();
+  ttsSpeak();
+}
+function stopListening(){
+  ttsState.on = false; ttsRange = null;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  var b = document.getElementById('listen-btn'); if(b){ b.textContent = 'Listen'; b.classList.remove('active'); }
+  renderBackdrop();
+}
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = function(){}; }
+
+// ── Drag & drop chapters ────────────────────────────────────
+var dragChapterId = null;
+function wireChapterDrag(div, ch){
+  div.draggable = true;
+  div.addEventListener('dragstart', function(e){
+    dragChapterId = ch.id; div.classList.add('dragging');
+    try{ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ch.id); }catch(err){}
+  });
+  div.addEventListener('dragend', function(){ dragChapterId = null; div.classList.remove('dragging'); document.querySelectorAll('.chapter-item').forEach(function(x){ x.classList.remove('drop-before', 'drop-after'); }); });
+  div.addEventListener('dragover', function(e){
+    if(!dragChapterId || dragChapterId === ch.id) return;
+    e.preventDefault();
+    var r = div.getBoundingClientRect(), before = (e.clientY - r.top) < r.height / 2;
+    div.classList.toggle('drop-before', before); div.classList.toggle('drop-after', !before);
+  });
+  div.addEventListener('dragleave', function(){ div.classList.remove('drop-before', 'drop-after'); });
+  div.addEventListener('drop', function(e){
+    e.preventDefault();
+    if(!dragChapterId || dragChapterId === ch.id) return;
+    var r = div.getBoundingClientRect(), before = (e.clientY - r.top) < r.height / 2;
+    moveChapter(dragChapterId, ch.id, before);
+  });
+}
+function moveChapter(id, targetId, before){
+  var from = state.chapters.findIndex(function(c){ return c.id === id; });
+  if(from < 0) return;
+  var item = state.chapters.splice(from, 1)[0];
+  var to = state.chapters.findIndex(function(c){ return c.id === targetId; });
+  if(to < 0){ state.chapters.splice(from, 0, item); return; }
+  state.chapters.splice(before ? to : to + 1, 0, item);
+  renderChapters(); renderBeatTracker(); updateNavCurrent(); scheduleAutosave();
+  toast('Chapter moved.');
+}
+
+// ── Bible search ────────────────────────────────────────────
+function bibleSearch(q){
+  q = (q || '').trim().toLowerCase();
+  var shown = 0;
+  document.querySelectorAll('#bible-sections .doc-section').forEach(function(sec, i){
+    var s = state.bible[i];
+    var hit = !q || (s && ((s.label || '').toLowerCase().indexOf(q) >= 0 || (s.content || '').toLowerCase().indexOf(q) >= 0));
+    sec.style.display = hit ? '' : 'none'; if(hit) shown++;
+  });
+  var note = document.getElementById('bible-search-note');
+  if(note) note.textContent = q ? shown + ' of ' + state.bible.length + ' sections match' : '';
+}
+
+var lastWc = 0;
+
+// ═══════════════════════════════════════════════════════════
+// BATCH 4 — Story timeline (calendar of the book's world)
+// ═══════════════════════════════════════════════════════════
+function ensureTimeline(){
+  if(!state.timeline || typeof state.timeline !== 'object') state.timeline = {};
+  if(!Array.isArray(state.timeline.events)) state.timeline.events = [];
+}
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MON3 = MONTHS.map(function(m){ return m.slice(0,3); });
+var tl = {view: 'month', y: null, m: 0};
+
+function dnum(s){
+  var p = String(s||'').split('-'); if(p.length !== 3) return NaN;
+  var d = new Date(0); d.setUTCFullYear(+p[0], +p[1]-1, +p[2]);
+  return Math.round(d.getTime() / 864e5);
+}
+function dparts(n){ var d = new Date(n * 864e5); return {y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), wd: (d.getUTCDay() + 6) % 7}; }
+function dstr(n){ var p = dparts(n); return String(p.y).padStart(4,'0') + '-' + String(p.m+1).padStart(2,'0') + '-' + String(p.d).padStart(2,'0'); }
+function dlabel(n){ var p = dparts(n); return p.d + ' ' + MON3[p.m] + ' ' + p.y; }
+function rangeLabel(a, b){ return a === b ? dlabel(a) : dlabel(a) + ' → ' + dlabel(b); }
+function spanLabel(a, b){
+  var n = b - a + 1;
+  if(n === 1) return '1 day';
+  if(n < 14) return n + ' days';
+  if(n < 60) return Math.round(n / 7) + ' weeks';
+  if(n < 730) return Math.round(n / 30.44) + ' months';
+  return (n / 365.25).toFixed(1).replace('.0', '') + ' years';
+}
+
+function tlItems(){
+  ensureTimeline();
+  var out = [];
+  state.chapters.forEach(function(ch, i){
+    if(!ch.when || !ch.when.start) return;
+    var a = dnum(ch.when.start); if(isNaN(a)) return;
+    var b = ch.when.end ? dnum(ch.when.end) : a; if(isNaN(b) || b < a) b = a;
+    out.push({kind: 'ch', id: ch.id, title: (i + 1) + '. ' + (ch.title || 'Untitled'), a: a, b: b, note: ch.when.note || ''});
+  });
+  state.timeline.events.forEach(function(e){
+    var a = dnum(e.start); if(isNaN(a)) return;
+    var b = e.end ? dnum(e.end) : a; if(isNaN(b) || b < a) b = a;
+    out.push({kind: 'ev', id: e.id, title: e.title || 'Event', a: a, b: b, note: e.note || ''});
+  });
+  return out.sort(function(x, y){ return x.a - y.a || x.b - y.b; });
+}
+function tlClick(kind, id){ if(kind === 'ch') openWhen(id); else openEvent(id); }
+function tlBarAttrs(it){
+  return 'class="tl-bar ' + it.kind + '" title="' + esc(it.title + ' — ' + rangeLabel(it.a, it.b) + (it.note ? '\n' + it.note : '')) + '" onclick="tlClick(\'' + it.kind + '\',\'' + it.id + '\')"';
+}
+
+function openWhen(chId){
+  var ch = state.chapters.find(function(c){ return c.id === (chId || state.activeChapterId); });
+  if(!ch){ toast('Open a chapter first.'); return; }
+  var w = ch.when || {};
+  openModal('<h2>When — ' + esc(ch.title || 'Untitled') + '</h2>'
+    + '<p class="hint" style="margin:-4px 0 10px">When this chapter happens in the story’s world. For a single day, leave “To” empty. Use any year you like.</p>'
+    + '<div class="set-grid"><div><label>From</label><input type="date" id="w-start" value="' + esc(w.start || '') + '"></div>'
+    + '<div><label>To (optional)</label><input type="date" id="w-end" value="' + esc(w.end || '') + '"></div></div>'
+    + '<label>Note</label><input type="text" id="w-note" value="' + esc(w.note || '') + '" placeholder="e.g. winter solstice, three years later…">'
+    + '<div id="w-err" class="hint" style="color:var(--flag)"></div>'
+    + '<div class="modal-btns"><button class="btn" onclick="closeModal()">Cancel</button>'
+    + (w.start ? '<button class="btn danger" onclick="saveWhen(\'' + ch.id + '\',true)">Remove date</button>' : '')
+    + '<button class="btn accent" onclick="saveWhen(\'' + ch.id + '\')">Save</button></div>');
+}
+function saveWhen(chId, clear){
+  var ch = state.chapters.find(function(c){ return c.id === chId; }); if(!ch) return;
+  if(clear){ delete ch.when; }
+  else {
+    var s = document.getElementById('w-start').value, e = document.getElementById('w-end').value, err = document.getElementById('w-err');
+    if(!s){ err.textContent = 'Choose a start date.'; return; }
+    if(e && dnum(e) < dnum(s)){ err.textContent = '“To” is before “From”.'; return; }
+    ch.when = {start: s, end: e || '', note: document.getElementById('w-note').value.trim()};
+    tl.y = dparts(dnum(s)).y; tl.m = dparts(dnum(s)).m;
+  }
+  ch.updatedAt = Date.now(); scheduleAutosave(); closeModal(); renderTimelineIfOpen();
+}
+function openEvent(id){
+  ensureTimeline();
+  var ev = id ? state.timeline.events.find(function(e){ return e.id === id; }) : null; ev = ev || {};
+  openModal('<h2>' + (ev.id ? 'Edit event' : 'New event') + '</h2>'
+    + '<p class="hint" style="margin:-4px 0 10px">Something that happens in the world but is not a chapter: a death, a battle, a birth.</p>'
+    + '<label>Title</label><input type="text" id="e-title" value="' + esc(ev.title || '') + '" placeholder="e.g. Eli’s death">'
+    + '<div class="set-grid"><div><label>From</label><input type="date" id="e-start" value="' + esc(ev.start || '') + '"></div>'
+    + '<div><label>To (optional)</label><input type="date" id="e-end" value="' + esc(ev.end || '') + '"></div></div>'
+    + '<label>Note</label><input type="text" id="e-note" value="' + esc(ev.note || '') + '">'
+    + '<div id="e-err" class="hint" style="color:var(--flag)"></div>'
+    + '<div class="modal-btns"><button class="btn" onclick="closeModal()">Cancel</button>'
+    + (ev.id ? '<button class="btn danger" onclick="deleteEvent(\'' + ev.id + '\')">Delete</button>' : '')
+    + '<button class="btn accent" onclick="saveEvent(\'' + (ev.id || '') + '\')">Save</button></div>');
+  setTimeout(function(){ var el = document.getElementById('e-title'); if(el) el.focus(); }, 50);
+}
+function saveEvent(id){
+  ensureTimeline();
+  var t = document.getElementById('e-title').value.trim(), s = document.getElementById('e-start').value, e = document.getElementById('e-end').value, err = document.getElementById('e-err');
+  if(!t){ err.textContent = 'Give the event a title.'; return; }
+  if(!s){ err.textContent = 'Choose a start date.'; return; }
+  if(e && dnum(e) < dnum(s)){ err.textContent = '“To” is before “From”.'; return; }
+  var ev = id ? state.timeline.events.find(function(x){ return x.id === id; }) : null;
+  if(!ev){ ev = {id: uid()}; state.timeline.events.push(ev); }
+  ev.title = t; ev.start = s; ev.end = e || ''; ev.note = document.getElementById('e-note').value.trim();
+  tl.y = dparts(dnum(s)).y; tl.m = dparts(dnum(s)).m;
+  scheduleAutosave(); closeModal(); renderTimelineIfOpen();
+}
+function deleteEvent(id){
+  state.timeline.events = state.timeline.events.filter(function(e){ return e.id !== id; });
+  scheduleAutosave(); closeModal(); renderTimelineIfOpen();
+}
+
+function renderTimelineIfOpen(){ var p = document.getElementById('timeline-panel'); if(p && p.classList.contains('active')) renderTimeline(); }
+function tlSet(v){ tl.view = v; renderTimeline(); }
+function tlStep(d){
+  if(tl.view === 'month'){ tl.m += d; if(tl.m < 0){ tl.m = 11; tl.y--; } if(tl.m > 11){ tl.m = 0; tl.y++; } }
+  else tl.y += d;
+  renderTimeline();
+}
+function tlPick(y, m){ var yy = parseInt(y, 10); if(!isNaN(yy)) tl.y = yy; if(m !== undefined) tl.m = parseInt(m, 10); renderTimeline(); }
+
+function renderTimeline(){
+  var box = document.getElementById('timeline-body'); if(!box) return;
+  var items = tlItems();
+  if(tl.y === null){ tl.y = items.length ? dparts(items[0].a).y : 1; tl.m = items.length ? dparts(items[0].a).m : 0; }
+  var seg = ['month', 'year', 'all', 'list'].map(function(v){ return '<button class="tl-seg' + (tl.view === v ? ' on' : '') + '" onclick="tlSet(\'' + v + '\')">' + {month: 'Month', year: 'Year', all: 'Whole story', list: 'Book order'}[v] + '</button>'; }).join('');
+  var nav = '';
+  if(tl.view === 'month' || tl.view === 'year'){
+    nav = '<button class="btn" onclick="tlStep(-1)">◀</button>'
+      + (tl.view === 'month' ? '<select onchange="tlPick(' + tl.y + ',this.value)">' + MONTHS.map(function(m, i){ return '<option value="' + i + '"' + (i === tl.m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' : '')
+      + '<input type="number" class="tl-year" value="' + tl.y + '" onchange="tlPick(this.value)">'
+      + '<button class="btn" onclick="tlStep(1)">▶</button>';
+  }
+  var head = '<div class="tl-head"><div class="tl-segs">' + seg + '</div><div class="tl-nav">' + nav + '</div>'
+    + '<div class="tl-add"><button class="btn accent" onclick="openEvent()">+ Event</button></div></div>';
+  var body = tl.view === 'month' ? tlMonth(items) : tl.view === 'year' ? tlGantt(items, 'year') : tl.view === 'all' ? tlGantt(items, 'all') : tlList();
+  var unplaced = state.chapters.filter(function(c){ return !(c.when && c.when.start); });
+  var un = unplaced.length ? '<div class="set-h">Chapters without a date (' + unplaced.length + ')</div><div class="tl-unplaced">' + unplaced.map(function(c){ return '<button class="btn" onclick="openWhen(\'' + c.id + '\')">' + (state.chapters.indexOf(c) + 1) + '. ' + esc(c.title || 'Untitled') + '</button>'; }).join('') + '</div>' : '';
+  box.innerHTML = head + body + un
+    + '<div class="tl-legend"><span class="sw ch"></span> Chapter <span class="sw ev"></span> Event · click any bar to edit</div>';
+}
+
+function tlLanes(list, ws, we){
+  var lanes = [];
+  return list.map(function(it){
+    var a = Math.max(it.a, ws), b = Math.min(it.b, we), l = 0;
+    while(lanes[l] !== undefined && lanes[l] >= a) l++;
+    lanes[l] = b;
+    return {it: it, a: a, b: b, lane: l};
+  });
+}
+function tlMonth(items){
+  var first = dnum(tl.y + '-' + String(tl.m + 1).padStart(2, '0') + '-01');
+  if(isNaN(first)){ var d0 = new Date(0); d0.setUTCFullYear(tl.y, tl.m, 1); first = Math.round(d0.getTime() / 864e5); }
+  var lastDay = new Date(0); lastDay.setUTCFullYear(tl.y, tl.m + 1, 0);
+  var last = Math.round(lastDay.getTime() / 864e5);
+  var ws = first - dparts(first).wd;
+  var html = '<div class="tl-month"><div class="tl-dow">' + ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){ return '<div>' + d + '</div>'; }).join('') + '</div>';
+  for(var w = ws; w <= last; w += 7){
+    var we = w + 6, inWeek = items.filter(function(it){ return it.a <= we && it.b >= w; });
+    var laid = tlLanes(inWeek, w, we);
+    html += '<div class="tl-week">';
+    for(var i = 0; i < 7; i++){
+      var dn = w + i, p = dparts(dn), other = dn < first || dn > last;
+      html += '<div class="tl-day' + (other ? ' other' : '') + '" style="grid-column:' + (i + 1) + ';grid-row:1">' + (p.d === 1 ? MON3[p.m] + ' ' : '') + p.d + '</div>';
+    }
+    laid.forEach(function(x){
+      html += '<div ' + tlBarAttrs(x.it) + ' style="grid-column:' + (x.a - w + 1) + '/' + (x.b - w + 2) + ';grid-row:' + (x.lane + 2) + '">' + (x.it.a < w ? '◂ ' : '') + esc(x.it.title) + (x.it.b > we ? ' ▸' : '') + '</div>';
+    });
+    html += '</div>';
+  }
+  return html + '</div>';
+}
+function tlGantt(items, mode){
+  var rs, re, ticks = [];
+  if(mode === 'year'){
+    var a = dnum(tl.y + '-01-01'), b = dnum(tl.y + '-12-31');
+    if(isNaN(a)){ var d1 = new Date(0); d1.setUTCFullYear(tl.y, 0, 1); a = Math.round(d1.getTime() / 864e5); var d2 = new Date(0); d2.setUTCFullYear(tl.y, 11, 31); b = Math.round(d2.getTime() / 864e5); }
+    rs = a; re = b;
+    for(var m = 0; m < 12; m++){ var dm = new Date(0); dm.setUTCFullYear(tl.y, m, 1); ticks.push({n: Math.round(dm.getTime() / 864e5), t: MON3[m]}); }
+    items = items.filter(function(it){ return it.a <= re && it.b >= rs; });
+  } else {
+    if(!items.length) return '<p class="hint" style="margin-top:20px">Nothing is dated yet. Give a chapter a date (the When button in the editor, or the list below) or add an event.</p>';
+    var y0 = dparts(Math.min.apply(null, items.map(function(i){ return i.a; }))).y, y1 = dparts(Math.max.apply(null, items.map(function(i){ return i.b; }))).y;
+    var step = Math.max(1, Math.ceil((y1 - y0 + 1) / 12));
+    var ds = new Date(0); ds.setUTCFullYear(y0, 0, 1); rs = Math.round(ds.getTime() / 864e5);
+    var de = new Date(0); de.setUTCFullYear(y1, 11, 31); re = Math.round(de.getTime() / 864e5);
+    for(var y = y0; y <= y1; y += step){ var dy = new Date(0); dy.setUTCFullYear(y, 0, 1); ticks.push({n: Math.round(dy.getTime() / 864e5), t: String(y)}); }
+  }
+  if(!items.length) return '<p class="hint" style="margin-top:20px">Nothing falls in ' + tl.y + '.</p>';
+  var span = re - rs + 1;
+  function pct(n){ return Math.max(0, Math.min(100, (n - rs) / span * 100)); }
+  var axis = '<div class="tl-axis">' + ticks.map(function(t){ return '<span style="left:' + pct(t.n) + '%">' + t.t + '</span>'; }).join('') + '</div>';
+  var grid = ticks.map(function(t){ return '<i style="left:' + pct(t.n) + '%"></i>'; }).join('');
+  var rows = items.map(function(it){
+    var l = pct(Math.max(it.a, rs)), r = pct(Math.min(it.b, re) + 1);
+    return '<div class="tl-row"><div class="tl-name" title="' + esc(it.title) + '">' + esc(it.title) + '</div><div class="tl-track">' + grid
+      + '<div ' + tlBarAttrs(it) + ' style="left:' + l + '%;width:max(' + Math.max(0.4, r - l) + '%,8px)"></div></div></div>';
+  }).join('');
+  return '<div class="tl-gantt"><div class="tl-row"><div class="tl-name"></div><div class="tl-track tl-axiswrap">' + axis + '</div></div>' + rows + '</div>';
+}
+function tlList(){
+  var rows = '', prev = null;
+  state.chapters.forEach(function(ch, i){
+    var w = ch.when && ch.when.start ? ch.when : null, a = w ? dnum(w.start) : NaN, b = w && w.end ? dnum(w.end) : a;
+    var meta = '', flag = '';
+    if(w && !isNaN(a)){
+      if(isNaN(b) || b < a) b = a;
+      meta = rangeLabel(a, b) + ' · ' + spanLabel(a, b);
+      if(prev){
+        if(a < prev.a) flag = '<span class="tl-flag">↩ earlier than the previous chapter (flashback?)</span>';
+        else if(a > prev.b + 1) flag = '<span class="tl-gap">gap of ' + spanLabel(prev.b + 1, a - 1) + '</span>';
+        else if(a <= prev.b && a > prev.a) flag = '<span class="tl-gap">overlaps the previous chapter</span>';
+      }
+      prev = {a: a, b: b};
+    }
+    rows += '<div class="tl-lrow" onclick="openWhen(\'' + ch.id + '\')"><div class="tl-lnum">' + (i + 1) + '</div><div class="tl-ltitle">' + esc(ch.title || 'Untitled') + '</div>'
+      + '<div class="tl-lwhen">' + (meta || '<em>no date</em>') + (w && w.note ? ' · ' + esc(w.note) : '') + '</div>' + flag + '</div>';
+  });
+  ensureTimeline();
+  var ev = state.timeline.events.slice().sort(function(x, y){ return dnum(x.start) - dnum(y.start); }).map(function(e){
+    var a = dnum(e.start), b = e.end ? dnum(e.end) : a;
+    return '<div class="tl-lrow ev" onclick="openEvent(\'' + e.id + '\')"><div class="tl-lnum">◆</div><div class="tl-ltitle">' + esc(e.title) + '</div><div class="tl-lwhen">' + (isNaN(a) ? '' : rangeLabel(a, b)) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>';
+  }).join('');
+  return '<div class="tl-list">' + rows + '</div>' + (ev ? '<div class="set-h">Events</div><div class="tl-list">' + ev + '</div>' : '');
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -3118,6 +4002,7 @@ function contCardBodyChanged(catId,cardId,val){
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape'){ if(focusMode) toggleFocus(); else { closeChaptersDropdown(); closeModal(); } }
   if((e.ctrlKey||e.metaKey)&&e.key==='e'){ e.preventDefault(); exportChapter(); }
+  if((e.ctrlKey||e.metaKey)&&(e.key==='h'||e.key==='H')){ e.preventDefault(); openFind(); }
 });
 
 // ═══════════════════════════════════════════════════════════
