@@ -530,6 +530,11 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
 .tl-legend .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
 .tl-legend .sw.ch{background:var(--accent)}.tl-legend .sw.ev{background:var(--flag)}
 
+#backup-chip{background:none;border:0;font-family:var(--sans);font-size:13px;cursor:pointer;padding:4px 6px;color:var(--text-secondary)}
+#backup-chip.ok{color:var(--text-secondary)}
+#backup-chip.warn{color:var(--flag);font-weight:600}
+#backup-chip:hover{text-decoration:underline}
+
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
@@ -566,11 +571,12 @@ html,body{height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text
   <div class="logo">Sandglass</div>
   <div id="session-wc">Session: 0 words</div>
   <div id="autosave-indicator">● autosaved</div>
+  <button id="backup-chip" onclick="bkChipClick()" title="Backup settings"></button>
   <button class="btn" onclick="openVersions()">Versions</button>
   <button class="btn" onclick="openSettings()">⚙ Settings</button>
   <button class="btn accent" onclick="openExportCenter()">Export ↓</button>
   <button class="btn" onclick="triggerImport()">Import</button>
-  <button id="new-project-btn" onclick="confirmNewProject()">✦ New Project</button>
+  <button id="new-project-btn" onclick="openProjects()" title="Switch between books or start a new one">▤ Projects</button>
   <input type="file" id="file-input" accept=".json" style="display:none" onchange="importProject(event)">
 </div>
 
@@ -1055,7 +1061,65 @@ function saveSettings(){
 // ═══════════════════════════════════════════════════════════
 // NEW PROJECT
 // ═══════════════════════════════════════════════════════════
-function confirmNewProject(){
+function confirmNewProject(){ openProjects(); }
+
+function openProjects(){
+  saveToStorage();
+  var rows = registry.list.map(function(pr){
+    var act = pr.id === registry.active;
+    return '<div class="version-item"' + (act ? ' style="border-color:var(--accent)"' : '') + '><div><div class="version-meta" style="font-family:var(--serif-display);font-size:17px">' + esc(pr.name || 'Untitled project') + (act ? ' <span style="font-size:12px;color:var(--accent)">· open now</span>' : '') + '</div>'
+      + '<div class="version-date">' + (pr.words || 0).toLocaleString() + ' words · edited ' + fmtDate(pr.updated) + '</div></div>'
+      + '<div style="display:flex;gap:6px">' + (act ? '' : '<button class="btn accent" onclick="switchProject(\'' + pr.id + '\')">Open</button>')
+      + '<button class="btn" onclick="confirmDeleteProject(\'' + pr.id + '\')">Delete</button></div></div>';
+  }).join('');
+  openModal('<h2>Projects</h2>'
+    + '<p class="hint" style="margin:-4px 0 12px">Each project is a separate book with its own chapters, Bible, cast, timeline, history and settings. Switching saves the current one first.</p>'
+    + '<div style="max-height:300px;overflow-y:auto;margin-bottom:14px">' + rows + '</div>'
+    + '<div class="set-h">New project</div>'
+    + '<div class="set-grid"><div><label>Title</label><input id="np-name" type="text" maxlength="80" placeholder="e.g. Book Two"></div>'
+    + '<div><label>Book language</label><select id="np-lang"><option value="en">English</option><option value="el">Ελληνικά</option></select></div></div>'
+    + '<div class="modal-btns"><button class="btn" onclick="closeModal()">Close</button><button class="btn accent" onclick="createProject()">Create &amp; open</button></div>', true);
+}
+function switchProject(id){
+  if(!registry.list.some(function(x){ return x.id === id; })) return;
+  try{ saveToStorage(); }catch(e){}
+  registry.active = id; regSave();
+  location.reload();
+}
+function createProject(){
+  var name = (document.getElementById('np-name').value || '').trim() || 'Untitled project';
+  var lang = document.getElementById('np-lang').value || 'en';
+  try{ saveToStorage(); }catch(e){}
+  var id = 'p' + Date.now().toString(36);
+  var meta = defaultMeta(); meta.title = name; meta.language = lang; meta.uid = uuid4();
+  var fresh = {version: 1, chapters: [], scratch: '', activeChapterId: null, meta: meta, rules: defaultRules(), stats: {days: {}, dailyGoal: 0, totalGoal: 0}, timeline: {events: []},
+    bible: ['One-Line Summary', 'World & Terminology', 'Tone & Voice', 'Plot Notes'].map(function(l){ return {id: uid(), label: l, content: ''}; }),
+    characters: [{id: uid(), name: 'Protagonist', role: 'Main character', fields: {Personality: '', Want: '', Need: '', Wound: '', Arc: '', Notes: ''}}],
+    continuity: ['Timeline', 'Objects', 'Locations', 'Rules & Mechanics'].map(function(c){ return {id: uid(), category: c, cards: []}; })};
+  try{ localStorage.setItem(keyFor('sandglass_v1', id), JSON.stringify(fresh)); }
+  catch(e){ toast('Browser storage is full. Download a backup and free some space first.', 6000); return; }
+  registry.list.push({id: id, name: name, updated: Date.now(), words: 0});
+  registry.active = id; regSave();
+  location.reload();
+}
+function confirmDeleteProject(id){
+  var pr = registry.list.find(function(x){ return x.id === id; }); if(!pr) return;
+  if(registry.list.length < 2){ toast('This is your only project. Create another one first.'); return; }
+  openModal('<h2>Delete “' + esc(pr.name || 'Untitled project') + '”?</h2>'
+    + '<p>This permanently removes the project, its history and its versions from this browser. Export it first if you may want it back.</p>'
+    + '<div class="modal-btns"><button class="btn" onclick="openProjects()">Cancel</button><button class="btn danger" onclick="deleteProject(\'' + id + '\')">Delete project</button></div>');
+}
+function deleteProject(id){
+  var wasActive = id === registry.active;
+  ['sandglass_v1', 'sandglass_recovery', 'sandglass_versions', 'sandglass_hist_v1'].forEach(function(b){ try{ localStorage.removeItem(keyFor(b, id)); }catch(e){} });
+  registry.list = registry.list.filter(function(x){ return x.id !== id; });
+  if(wasActive) registry.active = registry.list[0].id;
+  regSave();
+  if(wasActive){ location.reload(); return; }
+  openProjects(); toast('Project deleted.');
+}
+
+function oldConfirmNewProject(){
   openModal(
     '<h2>New Project</h2>'
     +'<p>This will clear your current project from the browser. Make sure you have saved a copy first.</p>'
@@ -1122,9 +1186,24 @@ var state = {
   meta: {title:'', author:'', subtitle:'', series:'', bookNumber:'', language:'en', dedication:'', copyright:''}
 };
 
-var STORAGE_KEY = 'sandglass_v1';
-var RECOVERY_KEY = 'sandglass_recovery';
-var VERSIONS_KEY = 'sandglass_versions';
+// ── Multiple projects ───────────────────────────────────────
+// The first project ("main") keeps the original storage keys, so existing work needs no migration.
+var REG_KEY = 'sandglass_projects_v1';
+function regLoad(){
+  var r = null;
+  try{ r = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); }catch(e){}
+  if(!r || !Array.isArray(r.list) || !r.list.length){
+    r = {active: 'main', list: [{id: 'main', name: '', updated: Date.now(), words: 0}]};
+  }
+  if(!r.list.some(function(x){ return x.id === r.active; })) r.active = r.list[0].id;
+  return r;
+}
+var registry = regLoad();
+function regSave(){ try{ localStorage.setItem(REG_KEY, JSON.stringify(registry)); }catch(e){} }
+function keyFor(base, id){ return id === 'main' ? base : base + '_' + id; }
+var STORAGE_KEY = keyFor('sandglass_v1', registry.active);
+var RECOVERY_KEY = keyFor('sandglass_recovery', registry.active);
+var VERSIONS_KEY = keyFor('sandglass_versions', registry.active);
 
 var focusMode = false, twMode = false, chSidebarOpen = false;
 var sessionBaseWc = 0;
@@ -1209,7 +1288,10 @@ function saveToStorage(){
     var payload = JSON.stringify(state);
     localStorage.setItem(STORAGE_KEY, payload);
     localStorage.setItem(RECOVERY_KEY, payload);
+    var ent = registry.list.find(function(x){ return x.id === registry.active; });
+    if(ent){ ent.name = (state.meta && state.meta.title) || projectName || ent.name; ent.updated = Date.now(); ent.words = novelWords(); regSave(); }
     setAutosaveIndicator('saved');
+    if(typeof bkSoon === 'function') bkSoon();
   } catch(e){ console.warn('localStorage save failed', e); storageFail(); }
 }
 
@@ -3108,7 +3190,7 @@ function renderStats(){
 }
 
 // ── Chapter history (separate storage, size-capped) ─────────
-var HIST_KEY = 'sandglass_hist_v1', HIST_MAX = 12, HIST_CAP = 1200000, lastAutoSnap = {};
+var HIST_KEY = keyFor('sandglass_hist_v1', registry.active), HIST_MAX = 12, HIST_CAP = 1200000, lastAutoSnap = {};
 function histLoad(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function histSave(h){
   function size(){ return JSON.stringify(h).length; }
@@ -3746,6 +3828,113 @@ function tlList(){
   return '<div class="tl-list">' + rows + '</div>' + (ev ? '<div class="set-h">Events</div><div class="tl-list">' + ev + '</div>' : '');
 }
 
+
+// ═══════════════════════════════════════════════════════════
+// BACKUP to a folder on the computer (Chrome / Edge) + manual download
+// ═══════════════════════════════════════════════════════════
+var BK_META_KEY = 'sandglass_backup_meta_v1';
+var bk = {handle: null, perm: 'none', busy: false, timer: null, lastWrite: 0};
+function bkMeta(){ try{ return JSON.parse(localStorage.getItem(BK_META_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function bkMetaSet(k, v){ var m = bkMeta(); m[registry.active + ':' + k] = v; try{ localStorage.setItem(BK_META_KEY, JSON.stringify(m)); }catch(e){} }
+function bkMetaGet(k){ return bkMeta()[registry.active + ':' + k] || 0; }
+function bkSupported(){ return !!window.showDirectoryPicker && !!window.indexedDB; }
+
+function idb(){ return new Promise(function(res, rej){ var r = indexedDB.open('sandglass_bk', 1); r.onupgradeneeded = function(){ r.result.createObjectStore('h'); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); }; }); }
+function idbGet(k){ return idb().then(function(db){ return new Promise(function(res){ var q = db.transaction('h').objectStore('h').get(k); q.onsuccess = function(){ res(q.result || null); }; q.onerror = function(){ res(null); }; }); }); }
+function idbSet(k, v){ return idb().then(function(db){ return new Promise(function(res){ var t = db.transaction('h', 'readwrite'); if(v === null) t.objectStore('h').delete(k); else t.objectStore('h').put(v, k); t.oncomplete = function(){ res(); }; }); }); }
+
+function bkInit(){
+  if(!bkSupported()){ bkChip(); return; }
+  idbGet('dir').then(function(h){
+    bk.handle = h;
+    if(!h){ bkChip(); return; }
+    return h.queryPermission({mode: 'readwrite'}).then(function(p){ bk.perm = p; bkChip(); if(p === 'granted') bkSoon(true); });
+  }).catch(function(){ bkChip(); });
+}
+function bkChip(){
+  var el = document.getElementById('backup-chip'); if(!el) return;
+  var last = Math.max(bkMetaGet('folder'), bkMetaGet('download')), days = (Date.now() - last) / 864e5;
+  var t, c = '';
+  if(bk.handle && bk.perm === 'granted'){ t = bkMetaGet('folder') ? '⛁ Backup ' + new Date(bkMetaGet('folder')).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) : '⛁ Backup ready'; c = 'ok'; }
+  else if(bk.handle){ t = '⛁ Click to allow backup'; c = 'warn'; }
+  else if(!last || days > 3){ t = '⚠ No recent backup'; c = 'warn'; }
+  else { t = '⛁ Backed up ' + Math.max(0, Math.floor(days)) + 'd ago'; c = 'ok'; }
+  el.className = c; el.textContent = t;
+}
+function bkSoon(now){
+  if(!bk.handle || bk.perm !== 'granted') return;
+  if(bk.timer) return;
+  var wait = now ? 800 : Math.max(800, 120000 - (Date.now() - bk.lastWrite));
+  bk.timer = setTimeout(function(){ bk.timer = null; bkWrite(); }, wait);
+}
+function bkSafe(n){ return String(n || '').replace(/[\\/:*?"<>|#&']+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Untitled'; }
+function bkPut(dir, name, text){
+  return dir.getFileHandle(name, {create: true}).then(function(fh){ return fh.createWritable(); }).then(function(w){ return w.write(text).then(function(){ return w.close(); }); });
+}
+function bkWrite(manual){
+  if(!bk.handle || bk.busy) return Promise.resolve(false);
+  bk.busy = true;
+  var snapshot = JSON.stringify(state), title = bkSafe(state.meta && state.meta.title || projectName), day = dayKey(), chs = state.chapters.slice();
+  return bk.handle.requestPermission ? bk.handle.queryPermission({mode: 'readwrite'}).then(function(p){
+    bk.perm = p; if(p !== 'granted') throw new Error('perm');
+    return bk.handle.getDirectoryHandle(title, {create: true});
+  }).then(function(pd){
+    return bkPut(pd, title + '.json', snapshot).then(function(){
+      return pd.getDirectoryHandle('daily', {create: true});
+    }).then(function(dd){
+      return bkPut(dd, title + ' ' + day + '.json', snapshot).then(function(){
+        var cutoff = Date.now() - 7 * 864e5, jobs = [];
+        return (async function(){ for await (var e of dd.values()){ var m = /(\d{4}-\d{2}-\d{2})\.json$/.exec(e.name); if(m && new Date(m[1]).getTime() < cutoff) jobs.push(dd.removeEntry(e.name)); } await Promise.all(jobs); })();
+      });
+    }).then(function(){ return pd.getDirectoryHandle('chapters', {create: true}); }).then(function(cd){
+      var keep = {}, jobs = chs.map(function(c, i){
+        var fn = String(i + 1).padStart(2, '0') + ' ' + bkSafe(c.title) + '.txt'; keep[fn] = 1;
+        return bkPut(cd, fn, (c.title || '') + '\n\n' + (c.body || ''));
+      });
+      return Promise.all(jobs).then(function(){ return (async function(){ var rm = []; for await (var e of cd.values()){ if(!keep[e.name]) rm.push(cd.removeEntry(e.name)); } await Promise.all(rm); })(); });
+    });
+  }).then(function(){
+    bk.lastWrite = Date.now(); bkMetaSet('folder', Date.now()); bk.busy = false; bkChip();
+    if(manual) toast('Backup written to your folder.'); return true;
+  }).catch(function(e){
+    bk.busy = false; bkChip();
+    if(manual) toast(e && e.message === 'perm' ? 'Allow access to the backup folder first.' : 'Backup failed: ' + (e && e.message || e), 5000);
+    return false;
+  }) : Promise.resolve(false);
+}
+function bkChoose(){
+  window.showDirectoryPicker({mode: 'readwrite'}).then(function(h){
+    bk.handle = h; bk.perm = 'granted';
+    return idbSet('dir', h).then(function(){ return bkWrite(true); });
+  }).then(function(){ bkChip(); openBackup(); }).catch(function(e){ if(e && e.name !== 'AbortError') toast('Could not use that folder: ' + e.message, 5000); });
+}
+function bkAllow(){
+  if(!bk.handle) return;
+  bk.handle.requestPermission({mode: 'readwrite'}).then(function(p){ bk.perm = p; bkChip(); if(p === 'granted') bkWrite(true).then(openBackup); else openBackup(); });
+}
+function bkStop(){ bk.handle = null; bk.perm = 'none'; idbSet('dir', null).then(function(){ bkChip(); openBackup(); }); }
+function bkDownload(){
+  saveToStorage();
+  var blob = new Blob([JSON.stringify(state)], {type: 'application/json'});
+  downloadBlob(blob, fileSlug() + '_backup_' + dayKey() + '.json');
+  bkMetaSet('download', Date.now()); bkChip(); toast('Backup file downloaded.');
+}
+function openBackup(){
+  var folderLine;
+  if(!bkSupported()) folderLine = '<p class="hint">Automatic folder backup needs Chrome or Edge on a computer. In this browser, use the download below from time to time.</p>';
+  else if(!bk.handle) folderLine = '<button class="btn accent" onclick="bkChoose()">Choose backup folder…</button><p class="hint" style="margin-top:8px">Pick a folder inside Google Drive, OneDrive or Dropbox and it will also reach your other devices.</p>';
+  else if(bk.perm !== 'granted') folderLine = '<p>Your browser asks for permission once per session.</p><button class="btn accent" onclick="bkAllow()">Allow backup folder</button> <button class="btn" onclick="bkStop()">Stop</button>';
+  else folderLine = '<p>Backing up automatically about every 2 minutes while you write.' + (bkMetaGet('folder') ? ' Last: ' + fmtDate(bkMetaGet('folder')) + '.' : '') + '</p><button class="btn" onclick="bkWrite(true)">Back up now</button> <button class="btn" onclick="bkChoose()">Change folder</button> <button class="btn" onclick="bkStop()">Stop</button>';
+  openModal('<h2>Backup</h2>'
+    + '<div class="set-h">Backup folder</div>' + folderLine
+    + '<p class="hint" style="margin-top:10px">Each project gets its own folder with one file that restores everything (Import), plain text files of the chapters, and daily copies for the last 7 days.</p>'
+    + '<div class="set-h">Download a file</div>'
+    + '<button class="btn" onclick="bkDownload()">Download backup file (.json)</button>'
+    + (bkMetaGet('download') ? '<p class="hint" style="margin-top:8px">Last download: ' + fmtDate(bkMetaGet('download')) + '.</p>' : '')
+    + '<div class="modal-btns"><button class="btn" onclick="closeModal()">Close</button></div>', true);
+}
+function bkChipClick(){ if(bk.handle && bk.perm !== 'granted') bkAllow(); else openBackup(); }
+
 // ═══════════════════════════════════════════════════════════
 // STYLE RULES panel
 // ═══════════════════════════════════════════════════════════
@@ -4012,6 +4201,7 @@ document.getElementById('scratch-area').addEventListener('input', function(){ st
 buildObThemes();
 checkOnboarding();
 init();
+bkInit();
 if(window.ResizeObserver){
   var _rsT = null;
   new ResizeObserver(function(){ clearTimeout(_rsT); _rsT = setTimeout(afterTypographyChange, 60); }).observe(document.getElementById('body-stack'));
