@@ -1,6 +1,6 @@
 // Sandglass service worker.
 // Bump CACHE_VERSION whenever you change index.html, so installed copies update.
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v9';
 const APP_CACHE = 'sandglass-app-' + CACHE_VERSION;
 const FONT_CACHE = 'sandglass-fonts';
 
@@ -10,6 +10,10 @@ const APP_SHELL = [
   'manifest.webmanifest',
   'docx.umd.js',
   'jszip.min.js',
+  'ebg-latin-regular.woff2',
+  'ebg-latin-italic.woff2',
+  'ebg-greek-regular.woff2',
+  'ebg-greek-italic.woff2',
   'icon-192.png',
   'icon-512.png',
   'icon-maskable-512.png'

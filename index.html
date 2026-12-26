@@ -1094,7 +1094,7 @@ function createProject(){
   var meta = defaultMeta(); meta.title = name; meta.language = lang; meta.uid = uuid4();
   var fresh = {version: 1, chapters: [], scratch: '', activeChapterId: null, meta: meta, rules: defaultRules(), stats: {days: {}, dailyGoal: 0, totalGoal: 0}, timeline: {events: []},
     bible: ['One-Line Summary', 'World & Terminology', 'Tone & Voice', 'Plot Notes'].map(function(l){ return {id: uid(), label: l, content: ''}; }),
-    characters: [{id: uid(), name: 'Protagonist', role: 'Main character', fields: {Personality: '', Want: '', Need: '', Wound: '', Arc: '', Notes: ''}}],
+    characters: [{id: uid(), name: 'Protagonist', role: 'Main character', fields: CHAR_FIELDS.reduce(function(o,k){o[k]='';return o;},{})}],
     continuity: ['Timeline', 'Objects', 'Locations', 'Rules & Mechanics'].map(function(c){ return {id: uid(), category: c, cards: []}; })};
   try{ localStorage.setItem(keyFor('sandglass_v1', id), JSON.stringify(fresh)); }
   catch(e){ toast('Browser storage is full. Download a backup and free some space first.', 6000); return; }
@@ -1897,7 +1897,7 @@ var I18N = {
 
 var PRESETS = {
   ebook:{
-    label:'E-book ready', font:'Georgia', size:22, line:288, indent:360, justify:true,
+    label:'E-book ready', font:'EB Garamond', size:24, line:288, indent:360, justify:true,
     page:{w:8640,h:12960}, margin:{top:1080,bottom:1080,left:1080,right:1080},
     scene:'* * *', headBefore:1440, headAfter:480, header:null, footer:null
   },
@@ -1907,7 +1907,7 @@ var PRESETS = {
     scene:'#', headBefore:2880, headAfter:480, header:'running', footer:null
   },
   print:{
-    label:'Print 6×9', font:'Palatino Linotype', size:22, line:300, indent:360, justify:true,
+    label:'Print 6×9', font:'EB Garamond', size:24, line:300, indent:360, justify:true,
     page:{w:8640,h:12960}, margin:{top:1260,bottom:1260,left:1260,right:1080},
     scene:'* * *', headBefore:1800, headAfter:520, header:null, footer:'pagenum'
   }
@@ -2063,7 +2063,7 @@ function buildDocx(items, opts){
         paragraph:{spacing:{line: P.line, before: 0, after: 0}}
       },
       title:{run:{font: font, size: 56, bold: false, color: ink}, paragraph:{alignment: A.CENTER, spacing:{before: 0, after: 240}}},
-      heading1:{run:{font: font, size: 36, bold: false, italics: false, color: ink},
+      heading1:{run:{font: font, size: 34, bold: false, italics: true, color: ink},
         paragraph:{alignment: A.CENTER, keepNext: true, keepLines: true, spacing:{before: P.headBefore, after: P.headAfter, line: 276}, outlineLevel: 0}}
     },
     paragraphStyles:[
@@ -2071,7 +2071,7 @@ function buildDocx(items, opts){
       pStyle('BodyText', 'Body Text', {}, {alignment: P.justify ? A.JUSTIFIED : A.LEFT, indent:{firstLine: P.indent}, spacing:{line: P.line, before: 0, after: 0}, widowControl: true}, {next: 'BodyText'}),
       pStyle('BodyFirst', 'Body Text First', {}, {alignment: P.justify ? A.JUSTIFIED : A.LEFT, indent:{firstLine: 0}, spacing:{line: P.line, before: 0, after: 0}, widowControl: true}, {basedOn: 'BodyText', next: 'BodyText'}),
       pStyle('SceneBreak', 'Scene Break', {}, {alignment: A.CENTER, keepNext: true, indent:{firstLine: 0}, spacing:{line: P.line, before: Math.round(P.line * 0.9), after: Math.round(P.line * 0.9)}}, {next: 'BodyFirst'}),
-      pStyle('ChapterNumber', 'Chapter Number', {size: 26, color: accent}, {alignment: A.CENTER, keepNext: true, spacing:{before: P.headBefore, after: 160, line: 276}}, {next: 'Heading1'}),
+      pStyle('ChapterNumber', 'Chapter Number', {size: 64, color: ink}, {alignment: A.CENTER, keepNext: true, spacing:{before: P.headBefore, after: 120, line: 240}}, {next: 'Heading1'}),
       pStyle('BookSubtitle', 'Book Subtitle', {size: 30, italics: true}, {alignment: A.CENTER, spacing:{before: 0, after: 360}}),
       pStyle('BookSeries', 'Book Series', {size: 24, color: accent}, {alignment: A.CENTER, spacing:{before: 0, after: 1200}}),
       pStyle('BookAuthor', 'Book Author', {size: 30}, {alignment: A.CENTER, spacing:{before: 0, after: 0}}),
@@ -2226,12 +2226,27 @@ function xhtmlDoc(title, lang, bodyClass, inner){
     + '<body' + (bodyClass ? ' class="' + bodyClass + '"' : '') + '>\n' + inner + '\n</body>\n</html>';
 }
 
+var EPUB_FONTS = [];
+async function loadEpubFonts(){
+  var names = ['ebg-latin-regular.woff2', 'ebg-latin-italic.woff2', 'ebg-greek-regular.woff2', 'ebg-greek-italic.woff2'], out = [];
+  try{
+    for(var i = 0; i < names.length; i++){
+      var r = await fetch(names[i]); if(!r.ok) throw new Error(names[i]);
+      out.push({name: names[i], data: await r.arrayBuffer()});
+    }
+    EPUB_FONTS = out;
+  }catch(e){ EPUB_FONTS = []; console.warn('EPUB fonts not embedded', e); }
+}
 var EPUB_CSS = [
   'html{-webkit-hyphens:auto;hyphens:auto}',
-  'body{margin:0;padding:0;line-height:1.45;font-family:serif}',
+  '@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;src:url(../fonts/ebg-latin-regular.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2212}',
+  '@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;src:url(../fonts/ebg-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2212}',
+  '@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;src:url(../fonts/ebg-greek-regular.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}',
+  '@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;src:url(../fonts/ebg-greek-italic.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}',
+  'body{margin:0;padding:0;line-height:1.45;font-family:"EB Garamond",Garamond,"Times New Roman",serif}',
   'h1,h2{font-weight:normal;text-align:center;page-break-after:avoid;break-after:avoid}',
-  'h1.chapter-title{font-size:1.6em;margin:0.3em 0 2.2em 0;line-height:1.2}',
-  'p.chapter-number{text-align:center;margin:30% 0 0.4em 0;font-size:1.05em;text-indent:0;letter-spacing:0.1em;page-break-after:avoid;break-after:avoid}',
+  'h1.chapter-title{font-size:1.3em;font-style:italic;margin:0.3em 0 2.2em 0;line-height:1.2}',
+  'p.chapter-number{text-align:center;margin:30% 0 0.3em 0;font-size:2.8em;line-height:1.1;text-indent:0;page-break-after:avoid;break-after:avoid}',
   'p{margin:0;text-indent:1.4em;text-align:justify;orphans:2;widows:2}',
   'p.first{text-indent:0}',
   'p.scene{text-align:center;text-indent:0;margin:1.7em 0}',
@@ -2271,6 +2286,7 @@ function buildEpub(items, opts){
   zip.file('mimetype', 'application/epub+zip', {compression: 'STORE'});
   zip.file('META-INF/container.xml', '<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
   zip.file('OEBPS/css/style.css', EPUB_CSS);
+  (EPUB_FONTS || []).forEach(function(f){ zip.file('OEBPS/fonts/' + f.name, f.data); });
 
   if(opts.frontMatter){
     var tp = '<div class="title-page"><h1>' + xmlEsc(info.title) + '</h1>'
@@ -2328,6 +2344,7 @@ function buildEpub(items, opts){
   var manifest = '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>\n'
     + '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>\n'
     + '<item id="css" href="css/style.css" media-type="text/css"/>\n'
+    + (EPUB_FONTS || []).map(function(f, i){ return '<item id="font' + i + '" href="fonts/' + f.name + '" media-type="font/woff2"/>\n'; }).join('')
     + files.map(function(f){ return '<item id="' + f.id + '" href="' + f.href + '" media-type="application/xhtml+xml"/>'; }).join('\n');
   var spineIds = files.map(function(f){ return f.id; });
   var spine = '';
@@ -2383,6 +2400,7 @@ async function exportManuscript(scope, opts){
   if(wantEpub){
     if(!window.JSZip){ await loadJSZip(); }
     if(!window.JSZip){ toast('EPUB library unavailable. Reload the page and try again.', 3500); return false; }
+    await loadEpubFonts();
   } else {
     if(!window.docx){ loadDocx(); await new Promise(function(r){ setTimeout(r, 1200); }); }
     if(!window.docx){ toast('Word library unavailable. Reload the page and try again.', 3500); return false; }
@@ -2440,7 +2458,7 @@ function init(){
     {id:uid(),label:'Plot Notes',content:''},
   ];
   state.characters = [
-    {id:uid(),name:'Protagonist',role:'Main character',fields:{Personality:'',Want:'',Need:'',Wound:'',Arc:'',Notes:''}},
+    {id:uid(),name:'Protagonist',role:'Main character',fields:CHAR_FIELDS.reduce(function(o,k){o[k]='';return o;},{})},
   ];
   state.continuity = [
     {id:uid(),category:'Timeline',cards:[]},
@@ -4094,12 +4112,20 @@ function renderChars(){
     }).join('');
     card.innerHTML = '<div class="char-card-name">'+esc(ch.name)+'</div>'
       +'<div class="char-card-role">'+esc(ch.role)+'</div>'+fh
-      +'<button style="width:100%;background:none;border:1px dashed var(--border);color:var(--text-muted);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:5px;cursor:pointer;border-radius:2px;margin-top:6px" onclick="addCharField(\''+ch.id+'\')">+ Field</button>';
+      +'<button style="width:100%;background:none;border:1px dashed var(--border);color:var(--text-muted);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:5px;cursor:pointer;border-radius:2px;margin-top:6px" onclick="addCharField(\''+ch.id+'\')">+ Field</button>'
+      +'<button style="width:100%;background:none;border:1px dashed var(--border);color:var(--text-muted);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:5px;cursor:pointer;border-radius:2px;margin-top:6px" onclick="addStdFields(\''+ch.id+'\')">+ Standard fields</button>';
     grid.appendChild(card);
   });
 }
 function charFieldChanged(charId, field, val){
   var ch = state.characters.find(function(c){return c.id===charId;}); if(ch){ch.fields[field]=val;scheduleAutosave();}
+}
+var CHAR_FIELDS = ['Appearance', 'Age', 'Background', 'Personality', 'Likes', 'Dislikes', 'Fears', 'Habits & quirks', 'Voice & speech', 'Skills & magic', 'Relationships', 'Secrets', 'Want', 'Need', 'Wound', 'Arc', 'Notes'];
+function addStdFields(charId){
+  var ch = state.characters.find(function(c){ return c.id === charId; }); if(!ch) return;
+  var f = {}; CHAR_FIELDS.forEach(function(k){ f[k] = (ch.fields && ch.fields[k]) || ''; });
+  Object.keys(ch.fields || {}).forEach(function(k){ if(!(k in f)) f[k] = ch.fields[k]; });
+  ch.fields = f; renderChars(); scheduleAutosave(); toast('Standard fields added. Your own text is untouched.');
 }
 function addCharField(charId){
   openModal('<h2>Add Field</h2><input id="m-fname" type="text" placeholder="Field name…">'
@@ -4121,7 +4147,7 @@ function addCharacter(){
 function confirmAddChar(){
   var name=(document.getElementById('m-cname').value||'').trim()||'New Character';
   var role=(document.getElementById('m-crole').value||'').trim();
-  state.characters.push({id:uid(),name:name,role:role,fields:{Notes:''}});
+  state.characters.push({id:uid(),name:name,role:role,fields:CHAR_FIELDS.reduce(function(o,k){o[k]='';return o;},{})});
   closeModal(); renderChars(); scheduleAutosave();
 }
 
